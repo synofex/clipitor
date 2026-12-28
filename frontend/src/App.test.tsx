@@ -391,7 +391,7 @@ describe("React routes", () => {
             text: async () =>
               JSON.stringify({
                 ready: true,
-                provider: "SynoClips AI",
+                provider: "Clipitor AI",
                 model: "",
                 today_calls: 2,
                 today_tokens: 1800,
@@ -504,7 +504,7 @@ describe("React routes", () => {
       ),
     );
     await renderAt("/setup");
-    expect(await screen.findByRole("heading", { name: "Set up Syno Clips" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Set up Clipitor" })).toBeInTheDocument();
     expect(await screen.findByLabelText(/Setup code/)).toBeInTheDocument();
   });
 

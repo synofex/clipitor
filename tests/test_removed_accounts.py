@@ -1,4 +1,4 @@
-"""An account removed from Syno Clips: its uploads still waiting are cancelled with the reason, no streamer keeps it
+"""An account removed from Clipitor: its uploads still waiting are cancelled with the reason, no streamer keeps it
 ticked, and uploads lined up for an account that is already gone are never tried (studio/posting.py forget_account,
 sweep_removed, and the check in the posting loop)."""
 import os
@@ -49,7 +49,7 @@ with ctx.as_user(uid):
     if cid:
         check("...and no streamer keeps the removed account ticked", creators.get(cid)["accounts"], ["ig_keep"])
 
-    # uploads lined up earlier for an account that was removed before this fix: cancelled when Syno Clips starts
+    # uploads lined up earlier for an account that was removed before this fix: cancelled when Clipitor starts
     posting._posts.append(post("e", "ig_gone_long_ago"))
     check("at start, uploads for accounts already gone are cancelled", (posting.sweep_removed(), posting._posts[-1]["status"]), (1, "cancelled"))
     check("...and the ones for connected accounts stay waiting", next(p for p in posting._posts if p["id"] == "c")["status"], "scheduled")

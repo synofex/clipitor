@@ -1313,7 +1313,7 @@ def recover(job):
     """After a restart: finish the clips of an interrupted recording from the stream pieces still on disk."""
     c = creators.get(job["creator"]) or dict(creators.DEFAULTS)
     s = Session(job, c)
-    s.ended, s.end_note = True, "Recording stopped when Syno Clips restarted"
+    s.ended, s.end_note = True, "Recording stopped when Clipitor restarted"
     s.part = len(list(s.buf.glob("p*.csv")))
     s.seg_clock = 0.0
     s.csv_seen = {}
@@ -1389,7 +1389,7 @@ def start_session(creator: dict, url=None, *, stream=None) -> dict:
     if len(active_mine()) >= plan_streams(ctx.uid())[0]:
         raise ValueError(too_many_msg(ctx.uid()))
     if len(active()) >= config.MAX_LIVE_TOTAL or (active() and load.busy()):
-        raise ValueError("Syno Clips is recording as many streams as it can right now. Try again in a little while.")
+        raise ValueError("Clipitor is recording as many streams as it can right now. Try again in a little while.")
     job = jobs.create({"type": "live", "url": url, "name": f"{creator['name']} live"}, {}, enqueue=False,
                       creator=creator["id"], kind="live")
     job.update(status="live", stage="Connecting to the stream")

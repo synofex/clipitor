@@ -24,7 +24,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <main className="fatal-screen">
           <section className="surface fatal-screen__card">
-            <p className="eyebrow">Syno Clips</p>
+            <p className="eyebrow">Clipitor</p>
             <h1>Something went wrong</h1>
             <p>Reload the page to start the app again. Your videos and saved work are not changed.</p>
             <button className="button button--primary" type="button" onClick={() => window.location.reload()}>

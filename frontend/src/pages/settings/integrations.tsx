@@ -138,7 +138,7 @@ export function IntegrationsPanel() {
       <section className="ihub">
         <header className="ihub-head">
           <div>
-            <h2>Connect Syno Clips to your stack</h2>
+            <h2>Connect Clipitor to your stack</h2>
             <p>
               Publishing accounts, AI and speech engines, alerts and developer tools, all in one
               place.
@@ -605,7 +605,7 @@ function DeveloperTools() {
         <header>
           <h2>API keys</h2>
           <p>
-            Use Syno Clips from scripts and automations. A key has your account access, so store it
+            Use Clipitor from scripts and automations. A key has your account access, so store it
             like a password.
           </p>
         </header>

@@ -92,7 +92,7 @@ export function PublishingDrawer({
       </header>
       <div className="pd-body">
         <p className="pd-lead">
-          Sign in on {name}'s own page: Syno Clips never sees your password.
+          Sign in on {name}'s own page: Clipitor never sees your password.
         </p>
         <section className="pd-card">
           <h3>How it works</h3>
@@ -102,7 +102,7 @@ export function PublishingDrawer({
                 Press <b>Add another account</b> and sign in on {name}.
               </span>
             </li>
-            <li>Allow Syno Clips to publish for you.</li>
+            <li>Allow Clipitor to publish for you.</li>
             <li>Open a streamer's Settings and tick the accounts their clips go to.</li>
           </ol>
         </section>

@@ -150,7 +150,7 @@ export function AnalyticsPage() {
         <div>
           <p className="eyebrow">Published performance</p>
           <h2>See what earns attention</h2>
-          <p>Views collected from the accounts where Syno Clips published your clips.</p>
+          <p>Views collected from the accounts where Clipitor published your clips.</p>
         </div>
         <div className="report-range" role="group" aria-label="Analytics time range">
           {ranges.map(([value, label]) => (

@@ -18,11 +18,11 @@ function AuthFrame({ children }: { children: React.ReactNode }) {
     <div className="auth-page">
       <div className="auth-page__glow" aria-hidden="true" />
       <header className="auth-topbar">
-        <img src="/brand/logo-full.png" alt="Syno Clips" />
+        <img src="/brand/logo-full.png" alt="Clipitor" />
       </header>
       <main className="auth-main">{children}</main>
       <footer className="auth-footer">
-        Syno Clips by Synofex · open source under the MIT licence
+        Clipitor by Synofex · open source under the MIT licence
       </footer>
     </div>
   );
@@ -85,9 +85,9 @@ export function AuthPage() {
   return (
     <AuthFrame>
       <section className="auth-card">
-        <img className="auth-card__logo" src="/brand/logo-full.png" alt="Syno Clips" />
+        <img className="auth-card__logo" src="/brand/logo-full.png" alt="Clipitor" />
         <h1>Sign in</h1>
-        <p>Use the email and password chosen when this Syno Clips was set up.</p>
+        <p>Use the email and password chosen when this Clipitor was set up.</p>
         <form className="auth-form" onSubmit={submit} noValidate>
           {error && (
             <div className="auth-alert auth-alert--error" role="alert">
@@ -149,10 +149,10 @@ export function SetupPage() {
   return (
     <AuthFrame>
       <section className="auth-card">
-        <img className="auth-card__logo" src="/brand/logo-full.png" alt="Syno Clips" />
-        <h1>Set up Syno Clips</h1>
+        <img className="auth-card__logo" src="/brand/logo-full.png" alt="Clipitor" />
+        <h1>Set up Clipitor</h1>
         <p>
-          Choose the email and password of this Syno Clips. There is one account: use the same email and
+          Choose the email and password of this Clipitor. There is one account: use the same email and
           password to open it on your phone or another computer.
         </p>
         <form className="auth-form" onSubmit={submit} noValidate>
@@ -185,7 +185,7 @@ export function SetupPage() {
                 onChange={(event) => setCode(event.target.value)}
               />
               <small>
-                This browser is not on the computer running Syno Clips (or it runs in Docker). The code is in
+                This browser is not on the computer running Clipitor (or it runs in Docker). The code is in
                 the server's log when it starts; with Docker: docker compose logs app
               </small>
             </label>

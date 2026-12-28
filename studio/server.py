@@ -1,4 +1,4 @@
-"""Syno Clips web server. Run with:  python -m studio.server
+"""Clipitor web server. Run with:  python -m studio.server
 
 The app:  /app  (opened on your own computer: there is no sign-in, everything belongs to one owner)
 The app is the React build (frontend/dist); old /react/... links redirect to the plain address. The AI assistants'
@@ -27,7 +27,7 @@ from . import (accounts, ai, alerts, auth, config, creators, credits, ctx, db, j
                profiles, render, safe, transcribe, usage)
 from . import acctest, bili, hashtags, integrations, looks, profanity, reel, uploadlink
 
-app = FastAPI(title="Syno Clips", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Clipitor", docs_url=None, redoc_url=None, openapi_url=None)
 from .setup_api import router as _setup; app.include_router(_setup)   # noqa: E402,E702 - the settings of this computer
 WEB = config.ROOT / "web"
 REACT = config.ROOT / "frontend" / "dist"
@@ -175,12 +175,12 @@ class Gate:
         if key_user:
             user = key_user
         else:
-            # There is no sign-in: Syno Clips runs on your own computer and whoever opens the page is the owner.
+            # There is no sign-in: Clipitor runs on your own computer and whoever opens the page is the owner.
             # Because nothing else stands in the way, the page must have been asked for by its real address (a
             # number, "localhost", or the address in settings), so another website cannot reach it through a
             # made-up name that points at this machine.
             if not _own_address(req.headers.get("host", "")):
-                return await deny(403, "Open Syno Clips by its own address.")
+                return await deny(403, "Open Clipitor by its own address.")
             if path in ("/signup", "/reset", "/verify"):       # old addresses: there is only the one sign-in page now
                 return await deny(303, "", redirect="/login")
             is_open = path.startswith(OPEN)
@@ -190,7 +190,7 @@ class Gate:
                 if path in ("/", "/login") or path.startswith("/app"):
                     return await deny(303, "", redirect="/setup")
                 if not is_open:
-                    return await deny(401, "Set up Syno Clips first: open /setup on this computer.")
+                    return await deny(401, "Set up Clipitor first: open /setup on this computer.")
             else:
                 cookie = req.cookies.get(auth.COOKIE, "")
                 user = auth._sess.get(auth._h(cookie)) if cookie else None      # remembered: no database, no thread hop
@@ -368,7 +368,7 @@ def _from_own_site(req: Request) -> bool:
 
 
 def _own_address(host: str) -> bool:
-    """Is this the address Syno Clips is really reached by? A number (127.0.0.1, 192.168.1.20), "localhost", or the
+    """Is this the address Clipitor is really reached by? A number (127.0.0.1, 192.168.1.20), "localhost", or the
     host in SYNOFEX_PUBLIC_URL."""
     import ipaddress
     name = host.strip().lower()
@@ -402,7 +402,7 @@ def _need_verified():
 # ================================================================ pages
 @app.get("/robots.txt")
 def robots():
-    """Syno Clips is a tool on your own computer, not a website: nothing here is for search engines."""
+    """Clipitor is a tool on your own computer, not a website: nothing here is for search engines."""
     return Response("User-agent: *\nDisallow: /\n", media_type="text/plain; charset=utf-8",
                     headers={"Cache-Control": "public, max-age=86400"})
 
@@ -459,9 +459,9 @@ def brand(name: str):
 
 @app.get("/manifest.webmanifest")
 def web_manifest():
-    """Lets a phone or computer add Syno Clips to its home screen and open it in its own window, like an app."""
+    """Lets a phone or computer add Clipitor to its home screen and open it in its own window, like an app."""
     icon = lambda n: {"src": f"/brand/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"}   # noqa: E731
-    return JSONResponse({"name": "Syno Clips", "short_name": "Syno Clips", "description": "Turn live streams into viral clips.",
+    return JSONResponse({"name": "Clipitor", "short_name": "Clipitor", "description": "Turn live streams into viral clips.",
                          "start_url": "/app", "scope": "/", "display": "standalone", "orientation": "portrait-primary",
                          "background_color": "#F2F4F9", "theme_color": "#1463FF", "icons": [icon(192), icon(512)]},
                         media_type="application/manifest+json", headers={"Cache-Control": "public, max-age=86400"})
@@ -642,7 +642,7 @@ def _full_msg(uid: str) -> str:
 def _quota():
     """Each account has a fixed amount of disk space: its plan's. Measured at most once a minute."""
     if load.disk_full():
-        raise HTTPException(503, "Syno Clips is out of space for new videos for the moment. Please try again shortly.")
+        raise HTTPException(503, "Clipitor is out of space for new videos for the moment. Please try again shortly.")
     uid = ctx.uid()
     got = _disk.get(uid)
     if not got or time.time() - got[0] > 60:
@@ -3462,7 +3462,7 @@ def test_alert():
         auth_problem = str(e)
     if auth_problem:
         raise HTTPException(429, auth_problem)
-    problems = alerts.send("Syno Clips: test message. Alerts are working.")
+    problems = alerts.send("Clipitor: test message. Alerts are working.")
     if problems:
         raise HTTPException(400, "; ".join(problems))
     return {"ok": True}
@@ -3473,7 +3473,7 @@ def test_alert():
 
 
 def main():
-    print(f"\n  Syno Clips is running:  {config.PUBLIC_URL}\n")
+    print(f"\n  Clipitor is running:  {config.PUBLIC_URL}\n")
     if config.HTTPS or config.HOST not in ("127.0.0.1", "localhost", "::1"):
         print("  Other devices on the network can open it: they sign in with the email and password chosen at set-up.\n",
               flush=True)

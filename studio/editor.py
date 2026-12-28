@@ -341,7 +341,7 @@ def create(uid: str, source: dict, title: str = "", file: str = "") -> dict:
 
 
 # ---------------------------------------------------------------- links a project may start from
-# The video sites every part of Syno Clips takes (SYNOFEX_ALLOWED_SITES), plus TikTok and Instagram (fetched by
+# The video sites every part of Clipitor takes (SYNOFEX_ALLOWED_SITES), plus TikTok and Instagram (fetched by
 # yt-dlp like the others), plus a direct link to an .mp4 file anywhere public. A direct file is fetched by the server
 # itself: https only, every address its name leads to must be a public one, the connection goes to exactly that
 # checked address, redirects are never followed, and it stops at the upload size limit.

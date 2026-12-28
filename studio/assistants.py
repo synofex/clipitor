@@ -32,14 +32,14 @@ from . import config, ctx, db, integrations, oauth, ratelimit
 router = APIRouter()
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26")   # newest first; an older client gets the version it asked for
-SERVER = {"name": "syno-clips", "title": "Syno Clips", "version": "1.0.0"}
+SERVER = {"name": "syno-clips", "title": "Clipitor", "version": "1.0.0"}
 CALLS_PER_MIN = 60
 KEEP_LOG = 200
 CORS = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
         "Access-Control-Allow-Headers": "Authorization, Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, Last-Event-ID",
         "Access-Control-Expose-Headers": "Mcp-Session-Id, WWW-Authenticate", "Access-Control-Max-Age": "600"}
 INSTRUCTIONS = (
-    "Syno Clips turns long videos and live streams into short vertical clips with captions, and posts them. "
+    "Clipitor turns long videos and live streams into short vertical clips with captions, and posts them. "
     "Typical flow: create_clips_from_link (returns a video id) -> get_video_status until it is done -> list_clips "
     "(best first) -> edit_clip / schedule_clip / publish_clip_now. Streamers are recorded live (list_streamers, "
     "start_live_capture). Before schedule_clip, publish_clip_now, retry_post, delete_video or turning autopost on, "
@@ -84,7 +84,7 @@ def who(header: str, ip: str):
     assistants" tick is checked on each tool call, so an assistant can say so in plain words."""
     h = header or ""
     if h[:7].lower() != "bearer " or not h[7:].strip():
-        return refuse(401, "Connect with a Syno Clips API key (Authorization: Bearer sk_syno_...) or sign in with OAuth.")
+        return refuse(401, "Connect with a Clipitor API key (Authorization: Bearer sk_syno_...) or sign in with OAuth.")
     tok = h[7:].strip()
     if tok.startswith(integrations.KEY_PREFIX):
         try:
@@ -976,7 +976,7 @@ async def call_tool(user, client: str, name: str, args) -> dict:
         import traceback
         traceback.print_exc()
         await run_in_threadpool(_log, user.id, name, False, client, "Something went wrong: " + type(e).__name__)
-        return {"content": [{"type": "text", "text": "Something went wrong on Syno Clips. Try again in a moment."}], "isError": True}
+        return {"content": [{"type": "text", "text": "Something went wrong on Clipitor. Try again in a moment."}], "isError": True}
     await run_in_threadpool(_log, user.id, name, True, client)
     data = data if isinstance(data, dict) else {"items": data}
     return {"content": [{"type": "text", "text": text + "\n\n" + json.dumps(data, ensure_ascii=False, default=str)}],

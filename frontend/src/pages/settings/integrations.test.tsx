@@ -41,7 +41,7 @@ async function openIntegrations() {
   const api = stubApi(replies);
   vi.stubGlobal("fetch", vi.fn(api.fetchStub));
   await renderAt("/app/settings/integrations");
-  await screen.findByRole("heading", { name: "Connect Syno Clips to your stack" });
+  await screen.findByRole("heading", { name: "Connect Clipitor to your stack" });
   return api;
 }
 

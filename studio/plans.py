@@ -5,7 +5,7 @@ The functions keep the names they had when there were plans, so every part of th
 (has, need, limits_for, ...) and gets the same answer for everyone."""
 from . import atomic, config, ctx
 
-AI_NAME = "SynoClips AI"          # what the AI is called everywhere people see it: there is one AI, ours
+AI_NAME = "Clipitor AI"          # what the AI is called everywhere people see it: there is one AI, ours
 PERIOD_DAYS = 30
 
 # The one built-in plan everyone is on. Limits of None mean the server's own limit (SYNOFEX_MAX_USER_GB for storage,
@@ -73,7 +73,7 @@ def unlimited(uid: str) -> bool:
 
 
 def own_key(uid: str) -> bool:
-    """Nobody brings their own AI key: everyone runs on SynoClips AI. Kept so older callers still work."""
+    """Nobody brings their own AI key: everyone runs on Clipitor AI. Kept so older callers still work."""
     return False
 
 

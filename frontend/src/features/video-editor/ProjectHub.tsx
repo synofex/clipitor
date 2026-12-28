@@ -143,7 +143,7 @@ export function ProjectHub() {
             <p className="eyebrow">New project</p>
             <h2>Edit a full video</h2>
             <p>
-              Add a link or upload a video. Syno Clips prepares the transcript, preview and full
+              Add a link or upload a video. Clipitor prepares the transcript, preview and full
               editing timeline.
             </p>
           </div>

@@ -204,7 +204,7 @@ function CountryProxies() {
   return (
     <Section
       title="Country proxies"
-      intro={`Some channels are blocked by YouTube in ${d.server_country || "this computer's country"}. A proxy in another country lets Syno Clips reach them.`}
+      intro={`Some channels are blocked by YouTube in ${d.server_country || "this computer's country"}. A proxy in another country lets Clipitor reach them.`}
     >
       {message}
       <div className="lc-list">
@@ -474,7 +474,7 @@ export function DubbingPanel() {
                 <code className="lc-code">docker run -d --name kokoro -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest</code>
               </li>
               <li>
-                Address <code className="lc-code">http://127.0.0.1:8880/v1</code> (Syno Clips in Docker:{" "}
+                Address <code className="lc-code">http://127.0.0.1:8880/v1</code> (Clipitor in Docker:{" "}
                 <code className="lc-code">http://host.docker.internal:8880/v1</code>), model <code className="lc-code">kokoro</code>.
               </li>
               <li>Voices: for example af_bella, am_adam (English), hf_alpha, hm_omega (Hindi), ef_dora (Spanish). Press Test.</li>
@@ -496,7 +496,7 @@ export function DubbingPanel() {
                 <code className="lc-code">docker compose -f docker/docker-compose.cpu.yml up -d</code>
               </li>
               <li>
-                Address <code className="lc-code">http://127.0.0.1:4123/v1</code> (Syno Clips in Docker:{" "}
+                Address <code className="lc-code">http://127.0.0.1:4123/v1</code> (Clipitor in Docker:{" "}
                 <code className="lc-code">http://host.docker.internal:4123/v1</code>), model <code className="lc-code">tts-1</code>.
               </li>
               <li>Upload a short recording of the voice to copy in Chatterbox (its /voices page) and use that voice's name here.</li>

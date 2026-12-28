@@ -2,7 +2,7 @@ Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Sour
 
 NotoSansSCSyno-Bold.ttf is a modified version of Noto Sans SC (google/fonts, ofl/notosanssc, NotoSansSC[wght].ttf):
 the Bold (700) weight only, cut down to the GB 2312 characters, the common Big5 characters, Latin and punctuation,
-and renamed "Noto Sans SC Syno". Syno Clips uses it to draw Chinese captions.
+and renamed "Noto Sans SC Syno". Clipitor uses it to draw Chinese captions.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

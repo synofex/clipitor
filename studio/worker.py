@@ -281,7 +281,7 @@ def main(argv) -> int:
         if s is not None:
             signal.signal(s, w.on_signal)
     start(w)
-    print(f"Syno Clips worker {w.id} started: up to {VIDEOS} video(s) and {HEAVY} heavy task(s) at once, "
+    print(f"Clipitor worker {w.id} started: up to {VIDEOS} video(s) and {HEAVY} heavy task(s) at once, "
           f"{QUICK} quick lane thread(s).", flush=True)
     while not w.stopping.wait(1):
         pass

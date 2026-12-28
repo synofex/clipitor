@@ -1,6 +1,6 @@
 """Prices, and what is left of the old credits.
 
-Syno Clips on your own computer never charges anything: there are no balances and nothing is held back. What stays
+Clipitor on your own computer never charges anything: there are no balances and nothing is held back. What stays
 here is the price list the AI activity page uses to show what each AI request cost in dollars, at the prices kept in
 credits.json in the data folder (none are built in: AI services change them). The functions the rest of the code
 calls to charge or check credits are kept as no-ops, so nothing anywhere is ever charged."""

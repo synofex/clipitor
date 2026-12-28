@@ -1,6 +1,6 @@
 """Views analytics for one person: which studios, which live streams and videos, and which clips get the most views.
 
-Built only from what Syno Clips already knows: every post it published and the view counts it reads back from the
+Built only from what Clipitor already knows: every post it published and the view counts it reads back from the
 platforms every two hours (YouTube, Instagram and Facebook; TikTok does not give them to apps like this one).
 Nothing here calls a platform. A post's views are its total so far, counted on the day it was posted."""
 import time

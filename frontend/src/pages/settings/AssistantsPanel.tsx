@@ -186,15 +186,15 @@ export function AssistantsPanel() {
             Open <b>Settings, Connectors</b> and press <b>Add custom connector</b>.
           </>,
           <>
-            Name it <b>Syno Clips</b> and paste this address:
+            Name it <b>Clipitor</b> and paste this address:
             <CodeLine text={url} />
           </>,
           <>
-            Press <b>Add</b>, then <b>Connect</b>. Sign in to Syno Clips if asked and press{" "}
+            Press <b>Add</b>, then <b>Connect</b>. Sign in to Clipitor if asked and press{" "}
             <b>Allow</b>.
           </>,
           <>
-            In a chat, switch Syno Clips on from the tools menu and ask, for example:{" "}
+            In a chat, switch Clipitor on from the tools menu and ask, for example:{" "}
             <i>clip this YouTube video into 5 shorts</i>.
           </>,
         ]}
@@ -212,7 +212,7 @@ export function AssistantsPanel() {
             />
           </>,
           <>
-            Start Claude Code and type <b>/mcp</b> to see Syno Clips connected. Then ask:{" "}
+            Start Claude Code and type <b>/mcp</b> to see Clipitor connected. Then ask:{" "}
             <i>how is my latest video doing?</i>
           </>,
         ]}
@@ -226,15 +226,15 @@ export function AssistantsPanel() {
             <b>Developer mode</b>.
           </>,
           <>
-            Press <b>Create</b> to add a connector. Name it <b>Syno Clips</b>, paste this address as
+            Press <b>Create</b> to add a connector. Name it <b>Clipitor</b>, paste this address as
             the MCP server URL and choose <b>OAuth</b>:
             <CodeLine text={url} />
           </>,
           <>
-            Sign in to Syno Clips when asked and press <b>Allow</b>.
+            Sign in to Clipitor when asked and press <b>Allow</b>.
           </>,
           <>
-            In a chat, choose Syno Clips from the tools (+) menu and ask, for example:{" "}
+            In a chat, choose Clipitor from the tools (+) menu and ask, for example:{" "}
             <i>schedule my best clip on YouTube tomorrow at 9</i>.
           </>,
         ]}

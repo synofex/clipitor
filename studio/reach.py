@@ -26,7 +26,7 @@ DIRECT_REST = 6 * 3600       # with proxies saved, the server's own address is t
 MAX_PROXIES = 20
 SCHEMES = ("http", "https", "socks5", "socks5h", "socks4", "socks4a")
 HIDDEN = "•••"
-BLOCKED = ("YouTube isn't letting Syno Clips download videos right now. Upload the video file instead, or use a "
+BLOCKED = ("YouTube isn't letting Clipitor download videos right now. Upload the video file instead, or use a "
            "Twitch, Kick or Bilibili link. You can retry this link when YouTube access returns.")
 _BOT_CHECK = re.compile(r"not a bot|confirm you.?re not|sign in to confirm(?! your age)", re.I)
 # YouTube answering "too many requests" (HTTP 429) to one address. Only the transcript fetch moves on to the next

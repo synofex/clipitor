@@ -118,7 +118,7 @@ function AppForm({ platform, name, kind, app, done }: { platform: string; name: 
     </div>
     {removing && <ConfirmModal
       title={`Remove your own ${name} app?`}
-      message="Its id and secret are deleted from Syno Clips. Accounts you connected through it will need to be connected again."
+      message="Its id and secret are deleted from Clipitor. Accounts you connected through it will need to be connected again."
       confirmLabel="Remove" danger busy={busy === "remove"} onConfirm={() => void remove()} onClose={() => setRemoving(false)} />}
   </details>;
 }

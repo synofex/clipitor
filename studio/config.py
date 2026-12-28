@@ -87,7 +87,7 @@ REPO_URL = env("SYNOFEX_REPO_URL", "").strip()
 FOLLOW_URL = env("SYNOFEX_FOLLOW_URL", "").strip()
 
 # ---------------------------------------------------------------- limits (per user, and for the whole server)
-# Your own Syno Clips has no limits unless you set them: 0 (the default) means "none" for every limit below. The
+# Your own Clipitor has no limits unless you set them: 0 (the default) means "none" for every limit below. The
 # machine still protects itself: new work waits while the processor, memory or disk are nearly full (load.py).
 _NONE = 10 ** 7                      # what "no limit" becomes: far beyond anything real, and still a plain number
 

@@ -116,7 +116,7 @@ def saved_own(uid) -> bool:
 
 
 def uses_own(uid) -> bool:
-    """Everyone's AI work runs on the server's AI (SynoClips AI): own keys are no longer used, even ones saved
+    """Everyone's AI work runs on the server's AI (Clipitor AI): own keys are no longer used, even ones saved
     before. The account-settings scope is kept for the old pages and tests, but no work is sent through it."""
     return False
 

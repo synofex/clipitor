@@ -9,7 +9,7 @@ function statusWithFeatures(feats: Record<string, boolean>): StatusResponse {
     update: null,
     accounts: true,
     links: { repo: "", follow: "" },
-    ai: { ready: true, provider: "SynoClips AI", model: "", today_calls: 0, today_tokens: 0 },
+    ai: { ready: true, provider: "Clipitor AI", model: "", today_calls: 0, today_tokens: 0 },
     unread: 0,
     plan: { id: "free", name: "Free", own_ai_key: false, unlimited: false, free: true, storage_gb: 1, keep_days: 7, feats },
     tour: false,

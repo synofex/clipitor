@@ -179,8 +179,8 @@ def brief() -> dict:
             u.user_id == uid, u.t >= midnight)).first()
     out = {"ready": ai.ready(), "provider": ai.label(), "model": (ai.models() or [""])[0],
            "today_calls": int(today[0]), "today_tokens": int(today[1])}
-    if not _sees_engine(uid):           # the site's own AI: people see "SynoClips AI", never the service or model
-        out.update(provider="SynoClips AI", model="")
+    if not _sees_engine(uid):           # the site's own AI: people see "Clipitor AI", never the service or model
+        out.update(provider="Clipitor AI", model="")
     _brief[uid] = (now, out)
     return dict(out)
 

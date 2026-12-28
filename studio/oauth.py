@@ -1,5 +1,5 @@
 """Sign-in for AI assistants (ChatGPT, claude.ai, the Claude app) with OAuth 2.1, so they can use the MCP server at
-/mcp (studio/assistants.py) as one Syno Clips account.
+/mcp (studio/assistants.py) as one Clipitor account.
 
     /.well-known/oauth-protected-resource[/mcp]   what /mcp is and who signs people in for it (RFC 9728)
     /.well-known/oauth-authorization-server       where to register, sign in and get tokens (RFC 8414)
@@ -31,7 +31,7 @@ from . import auth, config, ctx, db
 
 router = APIRouter()
 
-SCOPE = "clips"                       # one scope: use Syno Clips as you, through its assistant tools
+SCOPE = "clips"                       # one scope: use Clipitor as you, through its assistant tools
 ACCESS_FOR = 3600                     # an access token works for an hour
 REFRESH_FOR = 60 * 86400              # a refresh token for sixty days after it was last used
 CODE_FOR = 300                        # a one-time code for five minutes
@@ -85,7 +85,7 @@ def _ip(request: Request) -> str:
 # ================================================================ what this server is (the two discovery documents)
 def protected_resource() -> dict:
     return {"resource": mcp_url(), "authorization_servers": [issuer()], "bearer_methods_supported": ["header"],
-            "scopes_supported": [SCOPE], "resource_name": "Syno Clips",
+            "scopes_supported": [SCOPE], "resource_name": "Clipitor",
             "resource_documentation": issuer() + "/app/settings/integrations"}
 
 
@@ -243,7 +243,7 @@ def _page(title: str, inner: str, status: int = 200) -> HTMLResponse:
 def _problem(msg: str, status: int = 400) -> HTMLResponse:
     return _page("Can't connect", f"""<div class="mark warn" aria-hidden="true">!</div><h1>This connection can't be made</h1>
       <p class="lead">{html.escape(msg)}</p><p class="small">Go back to your AI assistant and try connecting again.</p>
-      <a class="btn" href="/app">Open Syno Clips</a>""", status)
+      <a class="btn" href="/app">Open Clipitor</a>""", status)
 
 
 CAN = ["Make clips from YouTube, Twitch and Kick links",
@@ -260,7 +260,7 @@ def authorize(request: Request):
     q = request.query_params
     cl = client(q.get("client_id", ""))
     if not cl:
-        return _problem("This app is not registered with Syno Clips.")
+        return _problem("This app is not registered with Clipitor.")
     redirect = q.get("redirect_uri") or (cl["redirect_uris"][0] if len(cl["redirect_uris"]) == 1 else "")
     if not redirect or not any(_same_redirect(r, redirect) for r in cl["redirect_uris"]):
         return _problem("The address this app asked to return to is not one it registered.")
@@ -296,13 +296,13 @@ def authorize(request: Request):
     li = lambda xs, cls: "".join(f'<li class="{cls}"><span aria-hidden="true">{"✓" if cls == "yes" else "✕"}</span>{html.escape(x)}</li>' for x in xs)  # noqa: E731
     if not allowed:
         inner = f"""<div class="mark warn" aria-hidden="true">!</div><h1>AI assistants are switched off</h1>
-          <p class="lead"><b>{name}</b> wants to use Syno Clips as <b>{who}</b>, but AI assistants are switched off for this account.</p>
+          <p class="lead"><b>{name}</b> wants to use Clipitor as <b>{who}</b>, but AI assistants are switched off for this account.</p>
           <div class="row"><a class="btn primary" href="/app/settings">Open Settings</a>
           <button class="btn" type="button" data-allow="0">Cancel</button></div>"""
     else:
         inner = f"""<div class="pair" aria-hidden="true"><span class="app">{html.escape((cl["name"][:1] or "A").upper())}</span><span class="dots"></span>
             <img src="/brand/logo-mark.png" alt="" width="44" height="44"></div>
-          <h1>Connect <span class="nm">{name}</span> to Syno Clips?</h1>
+          <h1>Connect <span class="nm">{name}</span> to Clipitor?</h1>
           <p class="lead">It will work in your account, <b>{who}</b>.</p>
           <div class="box"><h2>It will be able to</h2><ul>{li(CAN, "yes")}</ul></div>
           <div class="box no"><h2>It will not be able to</h2><ul>{li(CANNOT, "no")}</ul></div>
@@ -563,7 +563,7 @@ CONSENT_JS = """<script>
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>{{TITLE}} - Syno Clips</title>
+<meta name="robots" content="noindex,nofollow"><title>{{TITLE}} - Clipitor</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
 <style>
 :root{--brand:#1463FF;--ink:#0B1020;--text:#18181B;--dim:#5A6278;--faint:#8E94A6;--line:#E6E9F0;--good:#0E8A55;--bad:#D3343F;
@@ -611,5 +611,5 @@ li.yes span{background:#E7F7EE;color:var(--good)} li.no span{background:#FDEEEF;
 @media (max-width:520px){.card{padding:24px 18px 20px;border-radius:20px}h1{font-size:20px}.row{grid-template-columns:1fr}.row .primary{order:-1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
-<body><a class="top" href="/app" aria-label="Syno Clips"><img src="/brand/logo-mark.png" alt="" width="34" height="34"><span class="wm">Syno<b>Clips</b></span></a>
+<body><a class="top" href="/app" aria-label="Clipitor"><img src="/brand/logo-mark.png" alt="" width="34" height="34"><span class="wm">Clipi<b>tor</b></span></a>
 <main><div class="card">{{BODY}}</div></main></body></html>"""

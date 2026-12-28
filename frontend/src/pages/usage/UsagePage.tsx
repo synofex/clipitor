@@ -52,7 +52,7 @@ export function UsagePage() {
           <p className="eyebrow">Account usage</p>
           <h2>AI activity and token use</h2>
           <p>
-            See the requests Syno Clips made while finding moments, writing text and preparing your
+            See the requests Clipitor made while finding moments, writing text and preparing your
             videos.
           </p>
         </div>

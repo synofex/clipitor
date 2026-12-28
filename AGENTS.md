@@ -1,4 +1,4 @@
-# Working on Syno Clips
+# Working on Clipitor
 
 A short map for contributors and AI coding assistants.
 

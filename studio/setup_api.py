@@ -10,7 +10,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException, Request
 from . import admin as admins
 
 def _owner(request: Request):
-    """The owner of this Syno Clips (the account chosen at set-up). Anyone else gets "not found"."""
+    """The owner of this Clipitor (the account chosen at set-up). Anyone else gets "not found"."""
     u = getattr(request.state, "user", None)
     if not u or not u.is_admin or u.disabled:
         raise HTTPException(404)

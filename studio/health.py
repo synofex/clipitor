@@ -366,12 +366,12 @@ def message(a: dict, resolved: bool = False) -> dict:
         title = "Back to normal: " + a["title"]
         intro = (f"This problem has cleared. {a.get('detail') or ''} First seen {when}, seen {a.get('count', 1)} "
                  f"time{'s' if a.get('count', 1) != 1 else ''}.").replace("  ", " ")
-        subject = "[Syno Clips] Resolved: " + a["title"]
+        subject = "[Clipitor] Resolved: " + a["title"]
     else:
         title = ("Critical: " if a.get("level") == "critical" else "Warning: ") + a["title"]
         intro = " ".join(x for x in (a.get("detail") or "", ("What to do: " + a["fix"]) if a.get("fix") else "",
                                      f"First seen {when}." + (f" Seen {a['count']} times." if a.get("count", 1) > 1 else "")) if x)
-        subject = ("[Syno Clips] Critical: " if a.get("level") == "critical" else "[Syno Clips] Problem: ") + a["title"]
+        subject = ("[Clipitor] Critical: " if a.get("level") == "critical" else "[Clipitor] Problem: ") + a["title"]
     outro = f"The same problem is told at most every {settings()['repeat_minutes']} minutes."
     return {"subject": scrub(subject, 200), "title": scrub(title, 200), "intro": scrub(intro, 900), "outro": outro}
 
@@ -392,7 +392,7 @@ def _bell(a: dict, m: dict, resolved: bool):
                             ref=f"alert:{a['key']}:{int(a.get('first') or 0)}:{int(a.get('emailed') or 0)}:{int(resolved)}")
                 with ctx.as_user(uid):
                     if alerts.configured():
-                        alerts.send("Syno Clips: " + m["title"])
+                        alerts.send("Clipitor: " + m["title"])
         except Exception:  # noqa: BLE001
             pass
     threading.Thread(target=run, daemon=True, name="alert-bell").start()

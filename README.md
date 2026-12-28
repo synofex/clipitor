@@ -1,9 +1,16 @@
-# Syno Clips
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="web/brand/clipitor-light.svg">
+  <img src="web/brand/clipitor-dark.svg" alt="Clipitor logo" width="320">
+</picture>
+
+# Clipitor
+
+Clipitor was called Syno Clips until December 2026.
 
 Turn long videos and live streams into captioned vertical clips, ready to post. Free and open source (MIT): run it
 on your own computer, with free models on your own machine or your own keys for cloud services.
 
-Paste a YouTube, Twitch, Kick or Bilibili link (or upload a file) and Syno Clips finds the moments worth clipping,
+Paste a YouTube, Twitch, Kick or Bilibili link (or upload a file) and Clipitor finds the moments worth clipping,
 cuts them to 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also
 record a creator's live stream and clip the highlights while the stream is still running.
 
@@ -24,8 +31,8 @@ You need Python 3.11 or newer, Node.js 22 or newer, and `ffmpeg` and [Deno](http
 YouTube links).
 
 ```bash
-git clone https://github.com/synofex/synoclip.git
-cd synoclip
+git clone https://github.com/synofex/clipitor.git
+cd clipitor
 pip install -r requirements.txt
 npm --prefix frontend ci
 npm --prefix frontend run build
@@ -34,7 +41,7 @@ python -m studio.server
 ```
 
 Open http://127.0.0.1:8765 on the same computer. The first time, the **Set up** page asks for an email and a
-password: that is the one account of this Syno Clips. Then open **Settings, Models** and choose how speech is heard
+password: that is the one account of this Clipitor. Then open **Settings, Models** and choose how speech is heard
 and how moments are found (next section).
 
 ### With Docker
@@ -42,8 +49,8 @@ and how moments are found (next section).
 No Python, Node.js or ffmpeg needed on your computer, only Docker:
 
 ```bash
-git clone https://github.com/synofex/synoclip.git
-cd synoclip
+git clone https://github.com/synofex/clipitor.git
+cd clipitor
 docker compose -f docker-compose.local.yml up -d --build
 docker compose -f docker-compose.local.yml logs app | grep "setup code"
 ```
@@ -57,7 +64,7 @@ for the speech models start with `docker compose -f docker-compose.local.yml exe
 Start it so the network can reach it (`SYNOFEX_HOST=0.0.0.0`, or `SYNOFEX_BIND_ADDR=0.0.0.0` with Docker) and open
 `http://<this computer's address>:8765` on the other device. It asks for the email and password chosen at set-up.
 There is no sign-up and no second account. If the Set up page was not done yet, it can be done from another device
-only with the setup code the server prints when it starts. Syno Clips is made for your own computer and
+only with the setup code the server prints when it starts. Clipitor is made for your own computer and
 network: do not put it on the open internet.
 
 ## Settings, Models
@@ -141,7 +148,7 @@ SYNOFEX_LOCAL_STT=parakeet
 
 ## Updating
 
-Run these in the Syno Clips folder, then restart it:
+Run these in the Clipitor folder, then restart it:
 
 ```bash
 git pull
@@ -170,7 +177,7 @@ it. It needs no keys and never touches real data.
 - There is one account. Passwords are stored only as salted scrypt hashes; sessions are random tokens stored
   hashed, in HTTP-only cookies.
 - The first set-up is allowed only from this computer, or with the setup code the server prints when it starts.
-- Syno Clips only answers to its own address and refuses changes sent by other websites.
+- Clipitor only answers to its own address and refuses changes sent by other websites.
 - Only known video sites are fetched, and text from videos is treated as data when it is shown to the AI.
 - API keys are stored only as hashes. Webhooks go only to public `https` addresses.
 - Found a problem? Please report it privately through the repository's security advisories instead of opening a
@@ -190,3 +197,5 @@ Bug reports, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBU
 
 MIT, Copyright (c) 2026 Synofex. See [LICENSE](LICENSE). The fonts, libraries and models it uses are under their own
 licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The Clipitor name and logo belong to Synofex and are not covered by the MIT licence.

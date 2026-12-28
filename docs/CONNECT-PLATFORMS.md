@@ -1,6 +1,6 @@
 # Connect YouTube, Instagram, TikTok and Facebook
 
-To post for you, Syno Clips needs an app registered with each platform, in that platform's developer console. You do
+To post for you, Clipitor needs an app registered with each platform, in that platform's developer console. You do
 this once per platform, then paste the app's two values into **Settings → Integrations → (platform)**. They are kept
 on this computer and never shown again. After that you click **Connect** and sign in with your own account.
 
@@ -21,10 +21,10 @@ to everyone. An app that only you use, left in testing or development mode, does
 
 ## 1. YouTube (Google Cloud), the most important one
 
-1. Go to **console.cloud.google.com** and create a project, for example "Syno Clips".
+1. Go to **console.cloud.google.com** and create a project, for example "Clipitor".
 2. **APIs & Services → Library**: enable **YouTube Data API v3**.
 3. **APIs & Services → OAuth consent screen** (Google Auth Platform):
-   - User type: **External**. App name "Syno Clips", support email, logo, home page `https://<your address>`,
+   - User type: **External**. App name "Clipitor", support email, logo, home page `https://<your address>`,
      privacy and terms links, authorised domain (your own domain).
    - Scopes: add `youtube.upload` and `youtube.readonly`.
 4. **Credentials → Create credentials → OAuth client ID**: type **Web application**.
@@ -45,7 +45,7 @@ There are two ways in. Users see the easy one first.
 
 Most Instagram professional accounts are linked to a Facebook Page. With this way the user presses the blue
 **Continue with Facebook** button, signs in with the Facebook account that manages that Page, and picks the Page.
-Every chosen Page that has an Instagram professional account linked becomes one Instagram account in Syno Clips.
+Every chosen Page that has an Instagram professional account linked becomes one Instagram account in Clipitor.
 No Instagram app ID is needed and no new redirect address: it uses the **Facebook app** (section 3) and its redirect
 `https://<your address>/oauth/facebook/callback`.
 
@@ -62,7 +62,7 @@ What the user needs: an Instagram **Professional account** (Creator or Business)
 manage (Page settings → Linked accounts → Instagram), and a Page role that can create content. If none of their Pages
 has an Instagram account linked, Connect says so and explains how to link one.
 
-How it works: Syno Clips asks for `instagram_basic, instagram_content_publish, pages_show_list,
+How it works: Clipitor asks for `instagram_basic, instagram_content_publish, pages_show_list,
 pages_read_engagement, business_management`. Only the first three are required; extra or missing optional permissions
 never stop it. It keeps a long-lived sign-in, finds the Pages (including business-owned ones, like Facebook does) with
 their `instagram_business_account`, and saves each linked Instagram account with that Page's token (Page tokens made

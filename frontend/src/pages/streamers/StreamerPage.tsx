@@ -248,9 +248,9 @@ function LiveStatus({ creator, job }: { creator: CreatorSummary; job?: JobSummar
         </h2>
         <p>
           {liveProfiles.length
-            ? "Start capture and Syno Clips will review the stream continuously."
+            ? "Start capture and Clipitor will review the stream continuously."
             : creator.auto_watch
-              ? "Auto-capture is on. Syno Clips checks the linked channels and starts by itself."
+              ? "Auto-capture is on. Clipitor checks the linked channels and starts by itself."
               : "Start manually, or turn on auto-capture in Settings."}
         </p>
       </div>

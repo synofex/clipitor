@@ -1,6 +1,6 @@
 """For tests only: make an account and sign it in.
 
-Syno Clips has no sign-up page (one owner, set up on first start). The first account a test asks for becomes that
+Clipitor has no sign-up page (one owner, set up on first start). The first account a test asks for becomes that
 owner, through the same set-up the Set up page uses. The code still keeps every account's things apart, and many
 tests check that with two or three accounts, so any further account is made directly in the database. Each is then
 signed in through the normal Sign in route; the answer is the sign-in's answer: {"user": {...}}."""
@@ -29,7 +29,7 @@ def signup(client, body: dict, headers=None):
 
 def owner(client, headers=None):
     """Set up the one owner (if not done yet) and sign this client in as them. For tests written for the time when
-    Syno Clips had no sign-in at all."""
+    Clipitor had no sign-in at all."""
     r = signup(client, {"email": "owner@example.com", "password": "test-pass-123", "name": "Owner"}, headers)
     assert r.status_code == 200, r.text
     return r.json()["user"]

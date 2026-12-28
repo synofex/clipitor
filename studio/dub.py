@@ -369,7 +369,7 @@ def is_stale(dub: dict, segments: list, speed: float) -> bool:
 
 def quote(uid: str, seconds: float) -> dict:
     """What dubbing `seconds` of edited sound costs this account: minutes x ElevenLabs' price, as an
-    estimate. Syno Clips itself charges nothing, so `free` is always true."""
+    estimate. Clipitor itself charges nothing, so `free` is always true."""
     st = settings()
     own = bool(own_key(uid))
     secs = int(Decimal(str(max(0.0, float(seconds)))).to_integral_value(rounding=ROUND_CEILING))

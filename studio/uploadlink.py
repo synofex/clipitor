@@ -1,4 +1,4 @@
-"""Upload links: how an AI assistant gets a video INTO Syno Clips.
+"""Upload links: how an AI assistant gets a video INTO Clipitor.
 
 An assistant can't carry a video inside a tool call (it would be pages of text), so its tool
 (`get_video_upload_link` in studio/assistants.py) hands the person a link instead:
@@ -122,7 +122,7 @@ def link_start(request: Request, body: dict = Body(...)):
 
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Upload a video - Syno Clips</title><style>
+<meta name="robots" content="noindex,nofollow"><title>Upload a video - Clipitor</title><style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EEF2F8;font:16px/1.5 system-ui,Segoe UI,sans-serif;color:#14203A}
 main{width:min(520px,92vw);background:#fff;border-radius:18px;padding:28px;box-shadow:0 1px 0 #fff inset,0 2px 0 #DCE1EB,0 18px 40px -22px rgba(16,24,48,.35)}
 h1{margin:0 0 6px;font-size:22px}p{margin:0 0 16px;color:#52607A}
@@ -133,7 +133,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 #msg{min-height:24px;margin:8px 0 0;font-weight:600}.bad{color:#B3261E}.ok{color:#0B7A3B}
 a.btn{display:inline-block;margin-top:14px;padding:11px 18px;border-radius:12px;background:linear-gradient(#3B8CFF,#1E5BFF);color:#fff;text-decoration:none;font-weight:600}
 </style></head><body><main>
-<h1>Upload a video</h1><p id="intro">Choose the video file your assistant is waiting for. Once it has arrived, Syno Clips starts making the clips.</p>
+<h1>Upload a video</h1><p id="intro">Choose the video file your assistant is waiting for. Once it has arrived, Clipitor starts making the clips.</p>
 <label id="drop" tabindex="-1"><input id="f" type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.m4v"><b>Drop a video here, or click to choose</b>mp4, mov, mkv or webm</label>
 <div class="bar" id="bar"><i id="fill"></i></div><div id="msg" role="status" aria-live="polite"></div>
 </main><script>

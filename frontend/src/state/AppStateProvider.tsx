@@ -44,7 +44,7 @@ function signInRedirect() {
 function messageFrom(error: unknown) {
   return error instanceof Error
     ? error.message
-    : "Syno Clips could not load. Try again.";
+    : "Clipitor could not load. Try again.";
 }
 
 export function AppStateProvider({

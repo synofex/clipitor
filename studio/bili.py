@@ -35,7 +35,7 @@ NOT_BILI = "That short link doesn't lead to a Bilibili video, so it wasn't opene
 GEO = "This Bilibili video isn't available from our server's region."
 GEO_LIVE = "This Bilibili stream isn't available from our server's region."
 LOGIN = ("This Bilibili video can only be watched when signed in (or with a Bilibili premium membership), "
-         "so Syno Clips can't fetch it.")
+         "so Clipitor can't fetch it.")
 GONE = "This Bilibili video was removed, made private, or the link is wrong."
 BUSY = "Bilibili is turning away requests from our server right now. Try again in a few minutes."
 QUALITY_NOTE = ("Without a Bilibili sign-in, Bilibili gives videos at up to 480p (sometimes 720p). A Bilibili "

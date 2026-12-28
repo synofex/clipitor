@@ -1,4 +1,4 @@
-# Syno Clips React frontend
+# Clipitor React frontend
 
 This folder contains the new React frontend. The existing pages in `../web/` stay in place while screens are migrated.
 

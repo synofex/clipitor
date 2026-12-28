@@ -41,7 +41,7 @@ export async function lookUp<T>(fetcher: (path: string) => Promise<T>, url: stri
     } catch (again) {
       throw new Error(
         again instanceof TypeError
-          ? "Couldn't reach Syno Clips to check that link. Check your connection and paste it again."
+          ? "Couldn't reach Clipitor to check that link. Check your connection and paste it again."
           : again instanceof Error
             ? again.message
             : "Could not open that video.",

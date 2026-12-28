@@ -1,6 +1,6 @@
 # Third-party notices
 
-Syno Clips is made by Synofex and released under the MIT licence (see `LICENSE`). It uses work made by other people.
+Clipitor is made by Synofex and released under the MIT licence (see `LICENSE`). It uses work made by other people.
 That work stays under its own licence, listed below. Last checked 2 December 2026 against `requirements.txt`,
 `frontend/package-lock.json`, `Dockerfile` and the files in this folder.
 
@@ -46,7 +46,7 @@ Syno". The name does not use the Reserved Font Name "Source". The changes are de
 
 - Parakeet TDT 0.6B v3 (`nvidia/parakeet-tdt-0.6b-v3`) by NVIDIA, licensed under CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Used as the speech-to-text model on this computer (Settings,
-  Models). Syno Clips uses the int8 ONNX export published at `istupakov/parakeet-tdt-0.6b-v3-onnx`, unchanged. It is
+  Models). Clipitor uses the int8 ONNX export published at `istupakov/parakeet-tdt-0.6b-v3-onnx`, unchanged. It is
   downloaded with `python -m studio.local_asr fetch parakeet` and is not stored in this repository.
 - YuNet face detector (`face_detection_yunet_2023mar.onnx`), from OpenCV Zoo
   (github.com/opencv/opencv_zoo, `models/face_detection_yunet`), published under the MIT licence. It is downloaded
@@ -134,10 +134,10 @@ Models shows the commands.
 | tokenizers 0.23.3 | Whisper's text pieces | Apache-2.0 |
 | Whisper models (OpenAI), as converted by Systran for faster-whisper | the speech model itself | MIT |
 
-## Programs you may run beside Syno Clips (not part of it)
+## Programs you may run beside Clipitor (not part of it)
 
-Syno Clips can talk to these over their own web address on your computer. They are separate programs, installed and
-run by you; none of their code is included here, and their licences do not change Syno Clips' licence.
+Clipitor can talk to these over their own web address on your computer. They are separate programs, installed and
+run by you; none of their code is included here, and their licences do not change Clipitor' licence.
 
 | Program | Used for | Licence |
 |---|---|---|

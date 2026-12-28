@@ -269,7 +269,7 @@ def _caption(clip, creator, platform=""):
 # can't tell us, the post stops and waits for the person to decide.
 LANDED_CHECK_MIN = 5            # minutes before looking the video up, so the platform has time to finish it
 LANDED_WAIT_MAX = 6 * 3600      # seconds the platform may stay "still working on it" before the person is asked
-NEEDS_LOOK = ("This may already be posted: the upload went out but the platform's answer was lost, and Syno Clips "
+NEEDS_LOOK = ("This may already be posted: the upload went out but the platform's answer was lost, and Clipitor "
               "could not check. Look at the account; if the clip is not there, press Retry.")
 
 
@@ -822,7 +822,7 @@ def overview() -> dict:
 
 def digest_text() -> str:
     o = overview()
-    lines = ["Syno Clips daily summary"]
+    lines = ["Clipitor daily summary"]
     for r in o["creators"]:
         lines.append(f"- {r['name']}: {r['state']}, {r['clips_today']} clips today, {r['posted_today']} posted today, "
                      f"{r['queued']} waiting, {r['failed']} failed, {r['views']} views")
@@ -833,7 +833,7 @@ def digest_text() -> str:
     return "\n".join(lines)
 
 
-REMOVED_NOTE = "Cancelled: this account was removed from Syno Clips"
+REMOVED_NOTE = "Cancelled: this account was removed from Clipitor"
 
 
 def forget_account(uid: str, aid: str) -> int:
@@ -882,7 +882,7 @@ def start():
     with _lock:
         for p in _posts:
             if p["status"] == "posting":  # interrupted mid-upload last time
-                p.update(status="failed", error="Syno Clips restarted during this upload. Check the account, then retry.")
+                p.update(status="failed", error="Clipitor restarted during this upload. Check the account, then retry.")
         _save()
     try:
         sweep_removed()

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { api } from "@/shared/api/client";
 import { useAppState } from "@/state/AppStateProvider";
 
-/** The one owner of this Syno Clips: their email, a new password, and signing out of this device. */
+/** The one owner of this Clipitor: their email, a new password, and signing out of this device. */
 export function AccountPanel() {
   const { snapshot, refreshStatus } = useAppState();
   const me = snapshot.status?.user;
@@ -48,7 +48,7 @@ export function AccountPanel() {
           <p className="eyebrow">Your account</p>
           <h2>Sign-in</h2>
           <p>
-            This Syno Clips has one account. Open it on another device with this email and password.
+            This Clipitor has one account. Open it on another device with this email and password.
           </p>
         </header>
         <div className="profile-card">

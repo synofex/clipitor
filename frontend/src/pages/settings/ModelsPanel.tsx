@@ -177,7 +177,7 @@ function SpeechSection() {
         >
           <ol className="lc-steps">
             <li>
-              Download the model once (about 670 MB). In the Syno Clips folder:
+              Download the model once (about 670 MB). In the Clipitor folder:
               <Command>python -m studio.local_asr fetch parakeet</Command>
               With Docker:
               <Command>docker compose -f docker-compose.local.yml exec app python -m studio.local_asr fetch parakeet</Command>
@@ -219,7 +219,7 @@ function SpeechSection() {
           </label>
           <ol className="lc-steps">
             <li>
-              Install it and download the model, in the Syno Clips folder:
+              Install it and download the model, in the Clipitor folder:
               <Command>pip install faster-whisper</Command>
               <Command>{`python -m studio.local_asr fetch whisper ${size}`}</Command>
             </li>
@@ -350,7 +350,7 @@ function EventsSection() {
               <Command>{`ollama pull ${model || "llama3.1"}`}</Command>
             </li>
             <li>
-              Type the model below and press Save, then Test. If Syno Clips runs in Docker, use the address{" "}
+              Type the model below and press Save, then Test. If Clipitor runs in Docker, use the address{" "}
               <code className="lc-code">http://host.docker.internal:11434/v1</code>
             </li>
           </ol>

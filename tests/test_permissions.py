@@ -1,4 +1,4 @@
-"""Permission tests against a throwaway Syno Clips server. Usage: test_permissions.py <base url> <project root> <python exe>"""
+"""Permission tests against a throwaway Clipitor server. Usage: test_permissions.py <base url> <project root> <python exe>"""
 import sys
 
 import httpx

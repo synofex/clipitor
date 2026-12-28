@@ -80,7 +80,7 @@ def saved_own(uid) -> bool:
 def uses_own(uid) -> bool:
     """Does this account's speech run on its own settings: it saved its own key, or its plan brings its own keys.
     Such an account never falls back to the server's key, and its speech is never charged."""
-    return False                     # everyone's speech runs on the server's services (SynoClips AI)
+    return False                     # everyone's speech runs on the server's services (Clipitor AI)
 
 
 def _own():

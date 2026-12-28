@@ -5,7 +5,7 @@ How it goes:
 1. The caption words on the edited video's clock (after cuts, removed silences and speed) are grouped into lines.
 2. The person asks for a quote. The voice part is priced by characters: the translation is guessed to be about 10%
    longer than the original, times the voice service's price per million characters: an estimate of what that
-   service bills. Syno Clips itself charges nothing. The translation is done by the AI chosen in Settings, Models.
+   service bills. Clipitor itself charges nothing. The translation is done by the AI chosen in Settings, Models.
 3. They press Dub. Each line is translated by the AI, then read out by the
    voice service (a few lines at a time) and placed where the original line started. A line that is longer than the
    time until the next line is sped up (up to 1.35 times) and, if it still does not fit, ended early, so lines never

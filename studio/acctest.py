@@ -26,7 +26,7 @@ FB_NEED = ("pages_show_list", "pages_read_engagement", "pages_manage_posts")
 # "instagram_fb": an Instagram account connected with "Continue with Facebook" (Facebook Login permissions)
 REQUIRED = {"youtube": {"youtube.upload"}, "facebook": set(FB_NEED), "tiktok": {"video.publish"},
             "instagram_fb": set(accounts.IGFB_NEED)}
-OPTIONAL = {"youtube": {"youtube.readonly": "view counts in Syno Clips"}, "facebook": {"read_insights": "view counts in Syno Clips", "business_management": "finding Pages owned by a Business portfolio"},
+OPTIONAL = {"youtube": {"youtube.readonly": "view counts in Clipitor"}, "facebook": {"read_insights": "view counts in Clipitor", "business_management": "finding Pages owned by a Business portfolio"},
             "tiktok": {"user.info.basic": "showing the profile name"},
             "instagram_fb": {"pages_read_engagement": "reading the linked Page", "business_management": "finding Pages owned by a Business portfolio"}}
 # a broader permission that includes a narrower one
@@ -87,7 +87,7 @@ def _whose(acc, admin):
     return "own" if (acc or {}).get("app") == "own" else "admin" if admin else "server"
 
 
-SERVER_APP_STEP = "This account uses this server's app: send the app steps below to the person who runs Syno Clips."
+SERVER_APP_STEP = "This account uses this server's app: send the app steps below to the person who runs Clipitor."
 
 
 def problem(code, platform, acc=None, admin=False, scope="", detail="") -> dict:
@@ -100,7 +100,7 @@ def problem(code, platform, acc=None, admin=False, scope="", detail="") -> dict:
     app_steps_note = [SERVER_APP_STEP] if whose == "server" else []
     if code == "reconnect":
         title, why = f"Reconnect {name}", f"{name} no longer accepts this account's sign-in. It expired, the password changed, or access was removed."
-        fix = [f"Press Reconnect below and sign in on {name}.", "Allow everything Syno Clips asks for, then test again."]
+        fix = [f"Press Reconnect below and sign in on {name}.", "Allow everything Clipitor asks for, then test again."]
         if platform == "youtube" and whose != "server":
             fix.append("If this keeps happening every few days: your Google app is still in Testing, and Google ends test sign-ins "
                        "after 7 days. In Google Cloud open Google Auth Platform, Audience, and press Publish app.")
@@ -109,7 +109,7 @@ def problem(code, platform, acc=None, admin=False, scope="", detail="") -> dict:
             fix.insert(1, "Choose this Page again in the list Facebook shows.")
         reconnect = True
     elif code == "missing_permission":
-        title, why = f"{name} permission missing: {scope}", f"Syno Clips was not given the {scope} permission, so it cannot post here."
+        title, why = f"{name} permission missing: {scope}", f"Clipitor was not given the {scope} permission, so it cannot post here."
         if platform == "youtube":
             fix = app_steps_note + ([
                 "Open Google Cloud, Google Auth Platform, Data access (the OAuth consent screen's Scopes).",
@@ -140,7 +140,7 @@ def problem(code, platform, acc=None, admin=False, scope="", detail="") -> dict:
                 "Add the use case \"Manage everything on your Page\" and add pages_show_list, pages_read_engagement and "
                 "pages_manage_posts to it.",
                 "If you use Facebook Login for Business instead: open Facebook Login for Business, Configurations, Edit "
-                "permissions, and add the same three. A configuration only grants its own list, whatever Syno Clips asks for."]) + [
+                "permissions, and add the same three. A configuration only grants its own list, whatever Clipitor asks for."]) + [
                 "Press Reconnect, allow every permission and choose this Page again."]
             links.append({"label": "Meta for Developers: your app", "url": console})
         else:
@@ -242,12 +242,12 @@ def problem(code, platform, acc=None, admin=False, scope="", detail="") -> dict:
     elif code == "cookie_off":
         title, why = "Bilibili cookie posting is off", ("Posting to Bilibili with a cookie is switched off on this server.")
         fix = ["Connect Bilibili the official way (Integrations, Bilibili, Connect).",
-               "Or ask the person who runs Syno Clips to switch cookie posting on."]
+               "Or ask the person who runs Clipitor to switch cookie posting on."]
         reconnect, permanent = False, True
     elif code == "no_app":
         title, why = "Bilibili isn't set up on this server", ("Posting to Bilibili needs this server's Bilibili Open "
                                                               "Platform app, and none is saved.")
-        fix = ["The person who runs Syno Clips registers an app at open.bilibili.com and saves its client id and secret "
+        fix = ["The person who runs Clipitor registers an app at open.bilibili.com and saves its client id and secret "
                "in Settings, Integrations, with the other platforms' apps.", "Then press Connect again."]
         links.append({"label": "Bilibili Open Platform", "url": "https://open.bilibili.com/"})
         reconnect, permanent = False, True
@@ -267,7 +267,7 @@ def problem(code, platform, acc=None, admin=False, scope="", detail="") -> dict:
         fix = ["Try again in a few minutes."]
         permanent = False
     else:
-        code, title, why = "unknown", f"{name} refused", f"{name} said no, without a reason Syno Clips recognises."
+        code, title, why = "unknown", f"{name} refused", f"{name} said no, without a reason Clipitor recognises."
         fix = ["Try again in a few minutes.", "If it keeps failing, press Reconnect."]
         reconnect, permanent = True, False
     return {"code": code, "title": title, "why": why, "fix": fix, "links": links, "reconnect": reconnect,
@@ -330,7 +330,7 @@ def classify(platform, text, status=0) -> tuple:
             return "account_problem", ""
         if platform == "instagram" and re.search(r"2207085|2207001|2207032", t):
             # Seen live: one Instagram account refused every publish with "Fatal" (2207085, not transient) while
-            # another on the same Page app posted fine: a problem with that Instagram account, not with Syno Clips
+            # another on the same Page app posted fine: a problem with that Instagram account, not with Clipitor
             return "ig_refused", ""
     elif platform == "bilibili":
         if re.search(r"\(-101\)|账号未登录|cookie (?:expired|no longer)|signed this cookie out", t):

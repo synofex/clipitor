@@ -47,7 +47,7 @@ export const CATEGORY_NOTE: Record<string, string> = {
   ai: "The engine that picks moments and writes captions",
   speech: "How speech becomes captions",
   alerts: "Messages to your phone",
-  dev: "Run Syno Clips from your own tools",
+  dev: "Run Clipitor from your own tools",
 };
 
 const PUBLISHING: Array<[string, string, string]> = [
@@ -138,7 +138,7 @@ export function buildTiles({ admin, can, connect, accounts, summary }: CatalogIn
     st: telegram ? "ok" : "ready", pill: telegram ? "Connected" : "Ready to connect", btn: telegram ? "Manage" : "Connect" });
 
   const assistants = { id: "assistants", cat: "assistants", name: "AI assistants", section: "assistants" as const,
-    desc: "Use Syno Clips from Claude, ChatGPT, Claude Code or Codex, in plain words." };
+    desc: "Use Clipitor from Claude, ChatGPT, Claude Code or Codex, in plain words." };
   tiles.push(can("assistants")
     ? { ...assistants, weight: 4, st: summary.assistants ? "ok" : "ready", pill: summary.assistants ? "Connected" : "Ready to connect",
         btn: summary.assistants ? "Manage" : "Connect", meta: summary.assistants ? plural(summary.assistants, "app") : "" }

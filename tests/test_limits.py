@@ -1,4 +1,4 @@
-"""No limits by default on your own Syno Clips: many recordings at once (each kept with its own creator), five videos
+"""No limits by default on your own Clipitor: many recordings at once (each kept with its own creator), five videos
 at once, any number of creators. Runs against the code directly, with its own empty data folder."""
 import os, sys, tempfile
 os.environ["SYNOFEX_DATA"] = tempfile.mkdtemp(prefix="pc-lim-")

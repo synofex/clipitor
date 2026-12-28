@@ -111,8 +111,8 @@ with ctx.as_user(u1.id):
     check("the call is in this user's usage", s["calls_total"] == 2 and s["tokens_total"] == 260 and   # finding the clips, then the editor's review
  s["recent"][0]["where"] == "A test video", str(s))
     from studio import config as _cfg
-    check("usage says which AI is set (with sign-in on, a normal user sees SynoClips AI instead)", s["ready"] and (
-        (s["provider"], s["model"]) == (("SynoClips AI", "") if _cfg.ACCOUNTS else ("Gemini", "model-a"))), str((s["provider"], s["model"])))
+    check("usage says which AI is set (with sign-in on, a normal user sees Clipitor AI instead)", s["ready"] and (
+        (s["provider"], s["model"]) == (("Clipitor AI", "") if _cfg.ACCOUNTS else ("Gemini", "model-a"))), str((s["provider"], s["model"])))
 with ctx.as_user(u2.id):
     check("another user sees none of it", usage.summary({})["calls_total"] == 0)
 

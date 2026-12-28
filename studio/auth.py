@@ -94,7 +94,7 @@ def _photo_stamp(uid: str) -> int:
 
 
 # ---------------------------------------------------------------- the email address
-# Syno Clips sends no email: the address is only the sign-in name, so there is nothing to confirm.
+# Clipitor sends no email: the address is only the sign-in name, so there is nothing to confirm.
 _photos: dict = {}
 
 
@@ -229,7 +229,7 @@ def local_user():
 
 
 # ---------------------------------------------------------------- the one owner's email and password
-# Syno Clips has exactly one account: the owner of this computer. The first time it is opened, the owner picks an
+# Clipitor has exactly one account: the owner of this computer. The first time it is opened, the owner picks an
 # email and a password (the Set up page). From then on that email and password open it on any device. There is no
 # sign-up, no email confirmation and no second account.
 # Setting up is allowed from this computer itself, or with the setup code the server prints when it starts (for
@@ -267,7 +267,7 @@ def setup_owner(email: str, password: str, name: str = ""):
                          .values(email=email, name=str(name or "").strip()[:120] or owner.name,
                                  password_hash=hash_password(password))).rowcount
     if not done:
-        raise AuthError("This Syno Clips is already set up. Sign in with its email and password.")
+        raise AuthError("This Clipitor is already set up. Sign in with its email and password.")
     _local = None
     forget(owner.id)
     return local_user()

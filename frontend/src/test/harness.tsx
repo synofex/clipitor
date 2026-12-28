@@ -27,7 +27,7 @@ export const status: StatusResponse = {
   links: { repo: "", follow: "" },
   ai: {
     ready: true,
-    provider: "SynoClips AI",
+    provider: "Clipitor AI",
     model: "",
     today_calls: 0,
     today_tokens: 0,

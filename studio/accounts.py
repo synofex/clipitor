@@ -841,7 +841,7 @@ def _youtube_finish(code: str, keys: tuple, app: dict) -> dict:
         "code": code, "client_id": cid, "client_secret": secret,
         "redirect_uri": redirect_for("youtube"), "grant_type": "authorization_code"}, timeout=30), "Google sign-in").json()
     if "refresh_token" not in tok:
-        raise ValueError("Google did not return a long-lived sign-in. Remove Syno Clips' access in your Google account and connect again.")
+        raise ValueError("Google did not return a long-lived sign-in. Remove Clipitor' access in your Google account and connect again.")
     ch = _check(httpx.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
                           headers={"Authorization": f"Bearer {tok['access_token']}"}, timeout=30), "Reading the channel").json()
     if not ch.get("items"):
@@ -991,7 +991,7 @@ def _instagram_finish(code: str, keys: tuple, app: dict) -> dict:
     if isinstance(short.get("data"), list) and short["data"]:
         short = short["data"][0]
     if "instagram_business_content_publish" not in str(short.get("permissions", "instagram_business_content_publish")):
-        raise ValueError("Syno Clips needs permission to publish. Connect again and leave every box ticked.")
+        raise ValueError("Clipitor needs permission to publish. Connect again and leave every box ticked.")
     long = _check(httpx.get(f"{IG}/access_token", params={"grant_type": "ig_exchange_token", "client_secret": secret,
                                                          "access_token": short["access_token"]}, timeout=30),
                   "Keeping the Instagram sign-in").json()
@@ -1250,7 +1250,7 @@ def _facebook_finish(code: str, keys: tuple, app: dict) -> dict:
         granted = need
     missing = sorted(need - granted)
     if missing:
-        raise ValueError("Facebook did not give Syno Clips permission to post: missing " + ", ".join(missing)
+        raise ValueError("Facebook did not give Clipitor permission to post: missing " + ", ".join(missing)
                          + ". In your Meta app add the use case \"Manage everything on your Page\" with these permissions "
                          "(not a Facebook Login for Business configuration), then press Connect again and allow them.")
     note = {}
@@ -1382,7 +1382,7 @@ def _no_pages_message(note: dict, no_role: int) -> str:
                        "settings\" (or \"Edit access\") and tick every Page you want to post to.")
     if ticked:
         extra = f" Facebook said: {note['errors'][0]}" if note.get("errors") else ""
-        return head + (f"You allowed {ticked} Page(s), but Facebook did not let Syno Clips post to them. This usually "
+        return head + (f"You allowed {ticked} Page(s), but Facebook did not let Clipitor post to them. This usually "
                        "means they belong to a Business portfolio: in your Meta app add the permission "
                        "business_management (in a Facebook Login for Business configuration: Edit permissions), "
                        "then press Connect again and allow it." + extra)
@@ -1667,7 +1667,7 @@ def _tt_tokens(form: dict, keys: tuple) -> dict:
 def _tiktok_finish(code: str, keys: tuple, app: dict) -> dict:
     tok = _tt_tokens({"code": code, "grant_type": "authorization_code", "redirect_uri": redirect_for("tiktok")}, keys)
     if "video.publish" not in str(tok.get("scope", "")):
-        raise ValueError("Syno Clips needs permission to post videos. Connect again and allow posting.")
+        raise ValueError("Clipitor needs permission to post videos. Connect again and allow posting.")
     acc = {"id": f"tt_{tok['open_id']}", "platform": "tiktok", "name": "TikTok account", "added": time.time(),
            "open_id": tok["open_id"], "access_token": tok["access_token"], "refresh_token": tok["refresh_token"],
            "expires": time.time() + int(tok.get("expires_in", 7200)) - 120, **app}
@@ -1720,7 +1720,7 @@ def _tiktok_creator(acc) -> dict:
     return _tt_post(acc, "/post/publish/creator_info/query/", {}, "Reading the TikTok account")
 
 
-# Syno Clips' visibility setting -> what TikTok calls it, best first
+# Clipitor' visibility setting -> what TikTok calls it, best first
 TT_PRIVACY = {"public": ["PUBLIC_TO_EVERYONE", "FOLLOWER_OF_CREATOR", "MUTUAL_FOLLOW_FRIENDS"],
               "unlisted": ["MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR"], "private": ["SELF_ONLY"]}
 

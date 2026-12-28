@@ -91,14 +91,14 @@ config.ACCOUNTS = True
 p, _ = auth._create("plain@example.com", "P", password_hash="x")
 with ctx.as_user(p.id):
     b = usage.brief()
-    check("a normal user sees SynoClips AI, never the service or model", (b["provider"], b["model"]), ("SynoClips AI", ""))
+    check("a normal user sees Clipitor AI, never the service or model", (b["provider"], b["model"]), ("Clipitor AI", ""))
     check("charges use plain words", (credits.friendly("Speech to text (cloud)"), credits.friendly("Video: editor review")),
           ("Processing the video", "Finding the best moments"))
 with db.engine.begin() as c:
     c.execute(db.users.update().where(db.users.c.id == p.id).values(is_admin=True))
 with ctx.as_user(p.id):
     usage._brief.clear()
-    check("an admin still sees the real service", usage.brief()["provider"] != "SynoClips AI", True)
+    check("an admin still sees the real service", usage.brief()["provider"] != "Clipitor AI", True)
     check("an admin is never stopped", credits.check_video(p.id, 300 * 60), None)
 
 

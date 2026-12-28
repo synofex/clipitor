@@ -1,6 +1,6 @@
-# Contributing to Syno Clips
+# Contributing to Clipitor
 
-Thanks for helping. Syno Clips is open source under the MIT licence (see `LICENSE`). Anyone may use it, change it
+Thanks for helping. Clipitor is open source under the MIT licence (see `LICENSE`). Anyone may use it, change it
 and share it. Contributions are welcome: bug reports, ideas, fixes, translations and new features.
 
 Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report unacceptable behaviour
@@ -11,7 +11,7 @@ to support@synofex.com.
 Open an issue and include:
 
 - what you did, what you expected, and what happened instead;
-- your operating system, how you run Syno Clips (Docker or `python -m studio.server`), and its version;
+- your operating system, how you run Clipitor (Docker or `python -m studio.server`), and its version;
 - the lines from the server's log around the problem (remove any keys or passwords first).
 
 Never put an API key, a password, a cookie or a private video link in an issue.
@@ -36,4 +36,4 @@ command that the Settings page shows.
 ## Licence of your contribution
 
 By sending a pull request you agree that your contribution is licensed under the same MIT licence as the rest of
-Syno Clips.
+Clipitor.

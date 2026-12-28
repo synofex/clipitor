@@ -125,7 +125,7 @@ const routeTable: Array<[RegExp, RouteMeta]> = [
       subtitle: "Review AI requests and usage for this account.",
     },
   ],
-  [/^\/app\/settings\/ai/, { title: "AI settings", subtitle: "Choose how Syno Clips uses AI." }],
+  [/^\/app\/settings\/ai/, { title: "AI settings", subtitle: "Choose how Clipitor uses AI." }],
   [/^\/app\/settings\/profile/, { title: "Profile", subtitle: "Update your account details." }],
   [
     /^\/app\/settings\/security/,
@@ -172,7 +172,7 @@ export function routeMeta(pathname: string, creators: CreatorSummary[]): RouteMe
   }
   return (
     routeTable.find(([pattern]) => pattern.test(pathname))?.[1] ?? {
-      title: "Syno Clips",
+      title: "Clipitor",
       subtitle: "Your video clipping workspace.",
     }
   );

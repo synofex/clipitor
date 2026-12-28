@@ -1,9 +1,9 @@
-# Syno Clips on your own computer, with Docker: one container, no domain, no HTTPS, no separate database (the
+# Clipitor on your own computer, with Docker: one container, no domain, no HTTPS, no separate database (the
 # database is a SQLite file in the data folder).
 #
 #   docker compose -f docker-compose.local.yml up -d --build
 #
-# Then open http://localhost:8765/setup and choose the email and password of this Syno Clips. Docker asks for the
+# Then open http://localhost:8765/setup and choose the email and password of this Clipitor. Docker asks for the
 # setup code the server printed when it started:
 #
 #   docker compose -f docker-compose.local.yml logs app | grep "setup code"
@@ -18,7 +18,7 @@
 #   docker compose -f docker-compose.local.yml exec app python -m studio.local_asr fetch whisper small
 #
 # Ollama, Kokoro or Chatterbox running on this computer are reached at http://host.docker.internal:<port>.
-# To open Syno Clips from your phone or another computer on the same network, set SYNOFEX_BIND_ADDR=0.0.0.0 in .env.
+# To open Clipitor from your phone or another computer on the same network, set SYNOFEX_BIND_ADDR=0.0.0.0 in .env.
 
 name: syno-clips-local
 

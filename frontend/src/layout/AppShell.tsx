@@ -77,9 +77,9 @@ function AppBanners() {
   if (snapshot.error)
     banners.push({
       kind: "danger",
-      text: "Syno Clips can't be reached right now. This page stays as it is and updates when the connection returns.",
+      text: "Clipitor can't be reached right now. This page stays as it is and updates when the connection returns.",
     });
-  if (status.update) banners.push({ kind: "info", text: "A Syno Clips update is available." });
+  if (status.update) banners.push({ kind: "info", text: "A Clipitor update is available." });
   if (!status.user.verified) {
     banners.push({
       kind: "warning",
@@ -258,7 +258,7 @@ export function AppShell() {
   );
 
   useEffect(() => {
-    document.title = `${meta.title} · Syno Clips`;
+    document.title = `${meta.title} · Clipitor`;
     setMobileOpen(false);
     setNotificationsOpen(false);
     setAccountOpen(false);
@@ -329,9 +329,9 @@ export function AppShell() {
       />
       <aside className="shell-sidebar" id="app-navigation" aria-label="Main navigation">
         <div className="shell-brand">
-          <Link to="/app" aria-label="Syno Clips dashboard">
+          <Link to="/app" aria-label="Clipitor dashboard">
             <img src="/brand/logo-mark.png" alt="" width="38" height="38" />
-            <span>Syno Clips</span>
+            <span>Clipitor</span>
           </Link>
           <button
             className="shell-fold"

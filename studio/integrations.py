@@ -1,4 +1,4 @@
-"""Integrations: the parts of Syno Clips that talk to things outside it on a person's behalf.
+"""Integrations: the parts of Clipitor that talk to things outside it on a person's behalf.
 
     API keys   a person makes a key (sk_syno_...) and a script uses it instead of signing in. Only its sha256 is kept.
     Webhooks   a person gives an https address; it is told when a clip is ready, a video is done, a post went out...
@@ -195,7 +195,7 @@ _NAT = [ipaddress.ip_network("64:ff9b::/96"), ipaddress.ip_network("2002::/16")]
 
 
 def _local_site() -> bool:
-    """Is Syno Clips itself running at a local address (your own computer)? Only then may a webhook point at one."""
+    """Is Clipitor itself running at a local address (your own computer)? Only then may a webhook point at one."""
     host = (urlparse(config.PUBLIC_URL).hostname or "").lower()
     return host in ("localhost", "::1") or host.startswith("127.")
 
@@ -213,7 +213,7 @@ def _public_ip(ip) -> bool:
 
 def check_url(url) -> str:
     """A webhook address that may be saved: https, no sign-in details in it, and not pointing inside this network.
-    (http://localhost is allowed only when Syno Clips itself runs on localhost.)"""
+    (http://localhost is allowed only when Clipitor itself runs on localhost.)"""
     url = str(url or "").strip()
     if not url or len(url) > 500 or any(ch.isspace() for ch in url):
         raise ValueError("Enter the address to send events to, for example https://example.com/hooks/syno")
@@ -479,7 +479,7 @@ def hooks_test(hid: str):
     hook = _mine(hid)
     _need_api()
     _throttle("hooktest:" + ctx.uid(), 20, 600, "That's a lot of test events. Wait a few minutes.")
-    return deliver(hook, "test", {"message": "This is a test event from Syno Clips. Real events look like this, with their details here."}, retries=0)
+    return deliver(hook, "test", {"message": "This is a test event from Clipitor. Real events look like this, with their details here."}, retries=0)
 
 
 # ================================================================ cloud speech-to-text (for the whole server)
@@ -611,8 +611,8 @@ def summary(request: Request):
     with ai.server_settings():          # what the server itself offers (its own AI and cloud speech), for the tiles
         server_ai, server_stt = ai.ready(), cloud_asr.enabled()
     return {"admin": bool(u.is_admin), "own": bool(own), "engine": engine,
-            "server": {"ai": server_ai, "stt": server_stt},          # whether "SynoClips AI" / its speech is on offer
-            "byok": False,                                            # own keys were removed: SynoClips AI only
+            "server": {"ai": server_ai, "stt": server_stt},          # whether "Clipitor AI" / its speech is on offer
+            "byok": False,                                            # own keys were removed: Clipitor AI only
             "ai": {"ready": ai.ready(), "provider": ai.provider(), "model": (ai.models() or [""])[0],
                    "providers": [{"id": p, "label": v[0]} for p, v in ai.PROVIDERS.items()]} if engine else None,
             "speech": {"cloud": {"enabled": c["enabled"], "configured": c["configured"], "provider": c["provider"],
