@@ -1,8 +1,34 @@
-# Working on Clipitor
+# Clipitor: notes for AI coding assistants
+
+## If someone asks you to install Clipitor
+
+There are two versions. Unless the person already said which one they want, or they are working on this code, tell them
+about both and ask before you install anything:
+
+1. **Clipitor for Windows**, a ready to use video editor. Free, needs a free account, Windows 10 or 11 (64-bit). It is not
+   open source and is not in this repository. Best for someone who wants to edit videos and has Windows.
+2. **This repository**, the open source web version, which they run themselves (`README.md`, Quick start). Best for macOS
+   and Linux, for clipping live streams and posting, or for someone who wants the source code.
+
+### Installing the Windows app, once they chose it
+
+1. Read https://clips.synofex.com/pub/app/latest.json. It names the newest `version`, the `file`, its `size` in bytes and
+   its `sha512`.
+2. Tell the person the file name and size (about 260 MB), then download `https://clips.synofex.com/pub/app/<file>`.
+3. Check the file against `sha512` (`Get-FileHash -Algorithm SHA512 <file>`). If it differs, delete it and stop.
+4. Start the installer and let the person go through it. It is not signed yet, so Windows may show a "Windows protected your
+   PC" notice. Tell them so, and leave the choice to them: do not switch off or work around Windows' protection.
+5. The person signs in themselves. Do not ask for their password.
+6. To edit videos for them: in the app, the page "Claude Code and Codex" shows how to connect you. After that, start a new
+   session to see its tools.
+
+The download page for people: https://clips.synofex.com/download
+
+## Working on the code in this repository
 
 A short map for contributors and AI coding assistants.
 
-## Run and test
+### Run and test
 
 - Run: `python -m studio.server` (settings from `.env`; see `.env.example`). Needs Python 3.10+ and `ffmpeg`.
 - Face model, once: `python -m studio.fetch_model`. Speech models on this computer, when wanted:
@@ -12,7 +38,7 @@ A short map for contributors and AI coding assistants.
 - To try a risky change by hand without touching real data:
   `SYNOFEX_DATA=<temp folder> SYNOFEX_PORT=8766 python -m studio.server`.
 
-## Where things are
+### Where things are
 
 | File | What it does |
 |---|---|
@@ -35,7 +61,7 @@ A short map for contributors and AI coding assistants.
 | `studio/assistants.py`, `studio/oauth.py` | AI assistants: the MCP server at `/mcp` (each tool runs the website's own route as the person) and the OAuth 2.1 sign-in for it |
 | `frontend/` | The app, the Set up and Sign in pages, and Settings (React, built with Vite into `frontend/dist`) |
 
-## Rules worth knowing
+### Rules worth knowing
 
 - **One account.** The owner chooses an email and password on the Set up page the first time (from this computer,
   or with the setup code printed at start); after that every device signs in with them (`auth.needs_setup`,

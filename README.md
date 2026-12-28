@@ -14,6 +14,23 @@ Paste a YouTube, Twitch, Kick or Bilibili link (or upload a file) and Clipitor f
 cuts them to 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also
 record a creator's live stream and clip the highlights while the stream is still running.
 
+## Two ways to use Clipitor
+
+| | [Clipitor for Windows](https://clips.synofex.com/download) | This repository |
+|---|---|---|
+| What it is | A finished desktop program: a full video editor that can also cut clips from long videos | The open source web version, which you run yourself |
+| Setting up | Download, install, sign in with a free account | Python, Node.js and ffmpeg, or Docker |
+| AI | Claude Code or Codex can edit in it for you, or use your own AI key | Your own AI key, or free models on your computer |
+| Live streams and posting | No | Yes |
+| Source code | Not open source, and not in this repository | MIT |
+| Runs on | Windows 10 and 11, 64-bit | Windows, macOS, Linux |
+
+**Just want to edit videos on Windows?** Get the [Windows app](https://clips.synofex.com/download). It is free, with no
+limit on exports and no watermark. After a video it plays a 3 second Clipitor ending, which you can switch off in Settings.
+
+Setting this up with an AI assistant (Claude Code, Codex or another)? [AGENTS.md](AGENTS.md) tells it how to install either
+one, and to ask you which you want.
+
 ## What it does
 
 - **Clips from any video.** Hears the speech, finds the moments that would hold a stranger's attention, and renders
