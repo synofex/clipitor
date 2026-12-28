@@ -9,13 +9,25 @@
 Clipitor is a free, self-hosted alternative to Opus Clip under the MIT licence. Run it on your own computer, with free
 AI models or your own keys.
 
-[Quick start](#quick-start) · [All features](#what-it-does) · [Windows app](#clipitor-for-windows) · [Updates](#updating) · [What is next](#what-is-next) · [Why we share this](ABOUT.md)
+[See it work](#see-it-work) · [Quick start](#quick-start) · [All features](#what-it-does) · [Windows app](#clipitor-for-windows) · [Updates](#updating) · [What is next](#what-is-next) · [Why we share this](ABOUT.md)
 
 Paste a YouTube, Twitch, Kick or Bilibili link (or upload a file) and Clipitor finds the moments worth clipping,
 cuts them to 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also
 record a creator's live stream and clip the highlights while the stream is still running.
 
 Made by [Synofex](https://synofex.com). Clipitor was called Syno Clips until December 2026.
+
+## See it work
+
+**The Windows app.** Playing a video, changing the captions, adding a sticker and a colour effect, then turning it into a vertical reel.
+
+[![Clipitor for Windows in use: captions change style, a sticker and an effect are added, and a wide video becomes a vertical reel](docs/pics/clipitor-app-demo.webp)](docs/pics/clipitor-app-demo.mp4)
+
+**The website, [clips.synofex.com](https://clips.synofex.com).** From one link to finished clips.
+
+[![The Clipitor website: a link is pasted, the best moment is found, and it becomes a captioned vertical clip](docs/pics/clipitor-website-demo.webp)](docs/pics/clipitor-website-demo.mp4)
+
+Click a picture to open it as a video. Both are recordings of the real thing, without sound.
 
 ## Two ways to use Clipitor
 
@@ -33,7 +45,9 @@ one, and to ask you which you want.
 
 ## Clipitor for Windows
 
-[![Clipitor for Windows: a video with bold captions, and a timeline with video, captions, zooms, effects, sounds and music](docs/pics/clipitor-for-windows.webp)](https://clips.synofex.com/download)
+| Pick a caption look | Turn a wide video into a reel |
+|---|---|
+| [![Caption looks in Clipitor for Windows, beside the video and its timeline](docs/pics/app-captions.webp)](docs/pics/app-captions.webp) | [![A vertical reel in Clipitor for Windows with large word by word captions](docs/pics/app-vertical.webp)](docs/pics/app-vertical.webp) |
 
 A free video editor for Windows 10 and 11, with no limit on exports and no watermark.
 **[Download it here](https://clips.synofex.com/download)** and sign in with a free account. After a video it plays a 3 second
@@ -51,6 +65,19 @@ Clipitor ending, which you can switch off in Settings.
 - **Updates by itself:** it tells you when there is a new version and installs it with one click.
 
 Its source code is not in this repository.
+
+## Clipitor on the web
+
+Nothing to install: [clips.synofex.com](https://clips.synofex.com) is the version we run for you. It is free to start; live
+clipping is on the paid plans.
+
+| Dashboard | Library |
+|---|---|
+| [![Clipitor dashboard: paste a link, and see what is made, scheduled and posted](docs/pics/website-dashboard.webp)](docs/pics/website-dashboard.webp) | [![Clipitor library: every video with the clips made from it](docs/pics/website-library.webp)](docs/pics/website-library.webp) |
+| **Schedule** | **Analytics** |
+| [![Clipitor schedule: clips waiting to be posted](docs/pics/website-schedule.webp)](docs/pics/website-schedule.webp) | [![Clipitor analytics: views of posted clips by day](docs/pics/website-analytics.webp)](docs/pics/website-analytics.webp) |
+
+The channel and the numbers in these pictures are examples.
 
 ## What it does
 
@@ -273,5 +300,9 @@ licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 The Clipitor name and logo belong to Synofex and are not covered by the MIT licence.
 
 Opus Clip, YouTube, Twitch, Kick, Bilibili, TikTok, Instagram and Facebook are trademarks of their owners. Clipitor is not
-affiliated with them. The film in the picture is [Tears of Steel](https://mango.blender.org), © Blender Foundation,
-[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+affiliated with them.
+
+The film in the videos and pictures is [Tears of Steel](https://mango.blender.org), © Blender Foundation, used under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), cropped, cut and captioned. The racing stream is an example made
+from [SuperTuxKart](https://supertuxkart.net), a free and open game, and a player filmed for
+[Pexels](https://www.pexels.com/video/9071268/), who is not a Clipitor user.
