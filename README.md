@@ -53,14 +53,18 @@ A free video editor for Windows 10 and 11, with no limit on exports and no water
 **[Download it here](https://clips.synofex.com/download)** and sign in with a free account. After a video it plays a 3 second
 Clipitor ending, which you can switch off in Settings.
 
-- **Cutting:** cut, split, trim, copy and move parts, take out pauses with one click, 50 steps of undo.
-- **Captions:** word by word in many looks, find and replace, SRT files, and Roman Urdu and Hinglish.
+- **Auto edit:** a raw video of somebody talking comes back cut, captioned and designed, in one of 15 reel designs.
+- **Templates:** 31 templates edit a whole video with one press, and you can keep your own.
+- **Cutting:** cut, split, trim, copy and move parts, take out pauses and filler words with one click, 50 steps of undo.
+- **Captions:** word by word in many looks, find and replace, two languages at once, SRT files, and Roman Urdu and Hinglish.
 - **Works without internet:** speech to text and translation run on your computer once you fetch the free tools.
-- **Motion:** 55 transitions and 27 zooms.
-- **Text, stickers and effects:** ready title designs, 111 emojis, 16 moving graphics, 14 effects.
-- **Sound:** noise clean-up, sound effects, and music that gets quieter while somebody speaks.
+- **Motion:** 80 transitions and 39 zooms, many in 3D, designed scenes around the person, and moving things along a path.
+- **Text, stickers and effects:** ready title designs, hundreds of emojis, 50 moving graphics, 43 effects.
+- **Background remover:** blur what is behind a person, or put a colour or your own picture there.
+- **Sound:** noise clean-up, 62 sound effects and 26 pieces of music, all real recordings.
 - **Clips from long videos:** finds the strong moments and makes a project from each.
-- **AI editing:** Claude Code, Codex and other MCP assistants can edit in it, or use your own AI key.
+- **AI editing:** Claude Code, Codex and other MCP assistants can edit in it while you watch, typed or spoken, or use your own AI key.
+- **Brand kit:** your colours, font and logo, used by every template.
 - **Phone control:** scan a code and work on the video from your phone's browser.
 - **Updates by itself:** it tells you when there is a new version and installs it with one click.
 
@@ -248,15 +252,9 @@ is out (it asks GitHub every few hours); set `SYNOFEX_UPDATE_CHECK=0` to turn th
 
 ## What is next
 
-We are working on these for the Windows app. They are not in the download yet, we give no dates, and the list can change:
+We are working on this for the Windows app. It is not in the download yet, and we give no date:
 
-- templates that edit a whole video with one press;
-- 3D transitions and zooms, and more effects, graphics, sounds and music;
-- dragging files and stickers onto the picture and the timeline, and moving things along a path;
-- captions in two languages at the same time;
-- removing the background behind a person;
-- speaking to the editor instead of typing;
-- a brand kit with your colours, fonts and logo.
+- your projects saved in your account.
 
 Want something in this open source version? [Open an issue](https://github.com/synofex/clipitor/issues), or
 [build it with us](CONTRIBUTING.md). If Clipitor helps you, a star helps other people find it.
