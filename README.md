@@ -7,6 +7,8 @@
 
 Clipitor was called Syno Clips until December 2026.
 
+Made by [Synofex](https://synofex.com). [Why we are giving this away, and how you can build on it](ABOUT.md).
+
 Turn long videos and live streams into captioned vertical clips, ready to post. Free and open source (MIT): run it
 on your own computer, with free models on your own machine or your own keys for cloud services.
 
