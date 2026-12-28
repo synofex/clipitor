@@ -3,18 +3,19 @@
   <img src="web/brand/clipitor-dark.svg" alt="Clipitor logo" width="320">
 </picture>
 
-# Clipitor
+# Clipitor: open source AI video clipper
 
-Clipitor was called Syno Clips until December 2026.
+**Turn long videos and live streams into captioned vertical clips for YouTube Shorts, Instagram Reels and TikTok.**
+Clipitor is a free, self-hosted alternative to Opus Clip under the MIT licence. Run it on your own computer, with free
+AI models or your own keys.
 
-Made by [Synofex](https://synofex.com). [Why we are giving this away, and how you can build on it](ABOUT.md).
-
-Turn long videos and live streams into captioned vertical clips, ready to post. Free and open source (MIT): run it
-on your own computer, with free models on your own machine or your own keys for cloud services.
+[Quick start](#quick-start) · [All features](#what-it-does) · [Windows app](#clipitor-for-windows) · [Updates](#updating) · [What is next](#what-is-next) · [Why we share this](ABOUT.md)
 
 Paste a YouTube, Twitch, Kick or Bilibili link (or upload a file) and Clipitor finds the moments worth clipping,
 cuts them to 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also
 record a creator's live stream and clip the highlights while the stream is still running.
+
+Made by [Synofex](https://synofex.com). Clipitor was called Syno Clips until December 2026.
 
 ## Two ways to use Clipitor
 
@@ -27,21 +28,58 @@ record a creator's live stream and clip the highlights while the stream is still
 | Source code | Not open source, and not in this repository | MIT |
 | Runs on | Windows 10 and 11, 64-bit | Windows, macOS, Linux |
 
-**Just want to edit videos on Windows?** Get the [Windows app](https://clips.synofex.com/download). It is free, with no
-limit on exports and no watermark. After a video it plays a 3 second Clipitor ending, which you can switch off in Settings.
-
 Setting this up with an AI assistant (Claude Code, Codex or another)? [AGENTS.md](AGENTS.md) tells it how to install either
 one, and to ask you which you want.
 
+## Clipitor for Windows
+
+[![Clipitor for Windows: a video with bold captions, and a timeline with video, captions, zooms, effects, sounds and music](docs/pics/clipitor-for-windows.webp)](https://clips.synofex.com/download)
+
+A free video editor for Windows 10 and 11, with no limit on exports and no watermark.
+**[Download it here](https://clips.synofex.com/download)** and sign in with a free account. After a video it plays a 3 second
+Clipitor ending, which you can switch off in Settings.
+
+- **Cutting:** cut, split, trim, copy and move parts, take out pauses with one click, 50 steps of undo.
+- **Captions:** word by word in many looks, find and replace, SRT files, and Roman Urdu and Hinglish.
+- **Works without internet:** speech to text and translation run on your computer once you fetch the free tools.
+- **Motion:** 55 transitions and 27 zooms.
+- **Text, stickers and effects:** ready title designs, 111 emojis, 16 moving graphics, 14 effects.
+- **Sound:** noise clean-up, sound effects, and music that gets quieter while somebody speaks.
+- **Clips from long videos:** finds the strong moments and makes a project from each.
+- **AI editing:** Claude Code, Codex and other MCP assistants can edit in it, or use your own AI key.
+- **Phone control:** scan a code and work on the video from your phone's browser.
+- **Updates by itself:** it tells you when there is a new version and installs it with one click.
+
+Its source code is not in this repository.
+
 ## What it does
 
-- **Clips from any video.** Hears the speech, finds the moments that would hold a stranger's attention, and renders
-  each one with captions.
+Everything below is in this repository.
+
+**Finding clips**
+
+- **Clips from any video.** Hears the speech, finds the moments that would hold a stranger's attention, scores them, and
+  renders each one with captions.
 - **Live clipping.** Records a stream and clips as it happens, using loudness, chat activity and the transcript.
-- **Workspaces per creator.** Channels, clip settings, posting rules and an activity log for each creator you clip.
+- **Learns your taste.** Vote clips up or down, and the next picks follow.
+- **Highlight reels.** The best seconds of a video's best clips, joined into one vertical reel.
+
+**Making them look right**
+
+- **Captions.** Word by word, in 41 looks. Hindi and Urdu speech can be written in Roman letters.
+- **Framing.** 9:16 that follows the speaker, or a split with the webcam on top and the game below.
+- **Video editor.** Edit a long video or a finished clip on a timeline.
+- **Dubbing.** Have a video spoken again in another language.
+- **Bad words.** Beeped in the sound and masked in the captions.
+
+**Posting and running it**
+
 - **Posting.** Connect YouTube, Instagram, TikTok, Facebook and Bilibili, then queue or auto-post finished clips,
   with spacing and daily caps (see [docs/CONNECT-PLATFORMS.md](docs/CONNECT-PLATFORMS.md)).
-- **Video editor and dubbing.** Edit a long video or a finished clip, and dub it into other languages.
+- **Workspaces per creator.** Channels, clip settings, posting rules and an activity log for each creator you clip.
+- **Schedule and views.** Plan posts ahead, and see which clips are watched.
+- **AI assistants.** Claude, ChatGPT and Codex can make and schedule clips through its MCP server.
+- **Alerts and API.** Discord and Telegram messages, webhooks and API keys.
 - **Free by default.** Speech to text and moment finding can run on your own computer, with no key and no cost.
 
 ## Quick start
@@ -181,6 +219,21 @@ With Docker: `git pull`, then `docker compose -f docker-compose.local.yml up -d 
 Your `.env`, keys, models and clips are not touched. Without Docker, the dashboard shows a notice when a newer version
 is out (it asks GitHub every few hours); set `SYNOFEX_UPDATE_CHECK=0` to turn the check off.
 
+## What is next
+
+We are working on these for the Windows app. They are not in the download yet, we give no dates, and the list can change:
+
+- templates that edit a whole video with one press;
+- 3D transitions and zooms, and more effects, graphics, sounds and music;
+- dragging files and stickers onto the picture and the timeline, and moving things along a path;
+- captions in two languages at the same time;
+- removing the background behind a person;
+- speaking to the editor instead of typing;
+- a brand kit with your colours, fonts and logo.
+
+Want something in this open source version? [Open an issue](https://github.com/synofex/clipitor/issues), or
+[build it with us](CONTRIBUTING.md). If Clipitor helps you, a star helps other people find it.
+
 ## Tests
 
 ```bash
@@ -218,3 +271,7 @@ MIT, Copyright (c) 2026 Synofex. See [LICENSE](LICENSE). The fonts, libraries an
 licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 The Clipitor name and logo belong to Synofex and are not covered by the MIT licence.
+
+Opus Clip, YouTube, Twitch, Kick, Bilibili, TikTok, Instagram and Facebook are trademarks of their owners. Clipitor is not
+affiliated with them. The film in the picture is [Tears of Steel](https://mango.blender.org), © Blender Foundation,
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
