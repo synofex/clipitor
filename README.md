@@ -21,13 +21,13 @@ Made by [Synofex](https://synofex.com). Clipitor was called Syno Clips until Dec
 
 **The Windows app.** Playing a video, changing the captions, adding a sticker and a colour effect, then turning it into a vertical reel.
 
-[![Clipitor for Windows in use: captions change style, a sticker and an effect are added, and a wide video becomes a vertical reel](docs/pics/clipitor-app-demo.webp)](docs/pics/clipitor-app-demo.mp4)
+[![Clipitor for Windows in use: captions change style, a sticker and an effect are added, and a wide video becomes a vertical reel](docs/pics/clipitor-app-demo.webp)](https://clips.synofex.com/download)
 
 **The website, [clips.synofex.com](https://clips.synofex.com).** From one link to finished clips.
 
-[![The Clipitor website: a link is pasted, the best moment is found, and it becomes a captioned vertical clip](docs/pics/clipitor-website-demo.webp)](docs/pics/clipitor-website-demo.mp4)
+[![The Clipitor website: a link is pasted, the best moment is found, and it becomes a captioned vertical clip](docs/pics/clipitor-website-demo.webp)](https://clips.synofex.com)
 
-Click a picture to open it as a video. Both are recordings of the real thing, without sound.
+Both are recordings of the real thing. Click one to go there.
 
 ## Two ways to use Clipitor
 
