@@ -1,0 +1,27 @@
+name: App releases
+
+# Makes a release here for each new version of Clipitor for Windows, from the list on https://clipitor.com/updates
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-releases
+
+jobs:
+  release:
+    if: github.repository == 'synofex/clipitor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - run: python .github/scripts/app_release.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
