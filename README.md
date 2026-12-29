@@ -9,7 +9,7 @@
 Clipitor is a free, self-hosted alternative to Opus Clip under the MIT licence. Run it on your own computer, with free
 AI models or your own keys.
 
-[See it work](#see-it-work) · [Quick start](#quick-start) · [All features](#what-it-does) · [Windows app](#clipitor-for-windows) · [Updates](#updating) · [What is next](#what-is-next) · [Why we share this](ABOUT.md)
+[See it work](#see-it-work) · [Quick start](#quick-start) · [All features](#what-it-does) · [Windows app](#clipitor-for-windows) · [Updates](#updating) · [Releases](https://github.com/synofex/clipitor/releases) · [What is next](#what-is-next) · [Why we share this](ABOUT.md)
 
 Paste a YouTube, Twitch, Kick or Bilibili link (or upload a file) and Clipitor finds the moments worth clipping,
 cuts them to 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also
