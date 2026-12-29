@@ -56,7 +56,7 @@ Clipitor ending, which you can switch off in Settings.
 - **Auto edit:** a raw video of somebody talking comes back cut, captioned and designed, in one of 15 reel designs.
 - **Templates:** 31 templates edit a whole video with one press, and you can keep your own.
 - **Cutting:** cut, split, trim, copy and move parts, take out pauses and filler words with one click, 50 steps of undo.
-- **Captions:** word by word in many looks, find and replace, two languages at once, SRT files, and Roman Urdu and Hinglish.
+- **Captions:** word by word in many looks, find and replace, translated subtitles, SRT files, and Roman Urdu and Hinglish.
 - **Works without internet:** speech to text and translation run on your computer once you fetch the free tools.
 - **Motion:** 80 transitions and 39 zooms, many in 3D, designed scenes around the person, and moving things along a path.
 - **Text, stickers and effects:** ready title designs, hundreds of emojis, 50 moving graphics, 43 effects.
