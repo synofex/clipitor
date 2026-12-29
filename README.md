@@ -15,23 +15,23 @@ Paste a YouTube, Twitch, Kick or Bilibili link (or upload a file) and Clipitor f
 cuts them to 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also
 record a creator's live stream and clip the highlights while the stream is still running.
 
-Made by [Synofex](https://synofex.com). Clipitor was called Syno Clips until December 2026.
+Made by [Synofex](https://synofex.com).
 
 ## See it work
 
 **The Windows app.** Playing a video, changing the captions, adding a sticker and a colour effect, then turning it into a vertical reel.
 
-[![Clipitor for Windows in use: captions change style, a sticker and an effect are added, and a wide video becomes a vertical reel](docs/pics/clipitor-app-demo.webp)](https://clips.synofex.com/download)
+[![Clipitor for Windows in use: captions change style, a sticker and an effect are added, and a wide video becomes a vertical reel](docs/pics/clipitor-app-demo.webp)](https://clipitor.com/download)
 
-**The website, [clips.synofex.com](https://clips.synofex.com).** From one link to finished clips.
+**The website, [clipitor.com](https://clipitor.com).** From one link to finished clips.
 
-[![The Clipitor website: a link is pasted, the best moment is found, and it becomes a captioned vertical clip](docs/pics/clipitor-website-demo.webp)](https://clips.synofex.com)
+[![The Clipitor website: a link is pasted, the best moment is found, and it becomes a captioned vertical clip](docs/pics/clipitor-website-demo.webp)](https://clipitor.com)
 
 Both are recordings of the real thing. Click one to go there.
 
 ## Two ways to use Clipitor
 
-| | [Clipitor for Windows](https://clips.synofex.com/download) | This repository |
+| | [Clipitor for Windows](https://clipitor.com/download) | This repository |
 |---|---|---|
 | What it is | A finished desktop program: a full video editor that can also cut clips from long videos | The open source web version, which you run yourself |
 | Setting up | Download, install, sign in with a free account | Python, Node.js and ffmpeg, or Docker |
@@ -50,7 +50,7 @@ one, and to ask you which you want.
 | [![Caption looks in Clipitor for Windows, beside the video and its timeline](docs/pics/app-captions.webp)](docs/pics/app-captions.webp) | [![A vertical reel in Clipitor for Windows with large word by word captions](docs/pics/app-vertical.webp)](docs/pics/app-vertical.webp) |
 
 A free video editor for Windows 10 and 11, with no limit on exports and no watermark.
-**[Download it here](https://clips.synofex.com/download)** and sign in with a free account. After a video it plays a 3 second
+**[Download it here](https://clipitor.com/download)** and sign in with a free account. After a video it plays a 3 second
 Clipitor ending, which you can switch off in Settings.
 
 - **Auto edit:** a raw video of somebody talking comes back cut, captioned and designed, in one of 15 reel designs.
@@ -72,7 +72,7 @@ Its source code is not in this repository.
 
 ## Clipitor on the web
 
-Nothing to install: [clips.synofex.com](https://clips.synofex.com) is the version we run for you. It is free to start; live
+Nothing to install: [clipitor.com](https://clipitor.com) is the version we run for you. It is free to start; live
 clipping is on the paid plans.
 
 | Dashboard | Library |

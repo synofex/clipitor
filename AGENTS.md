@@ -12,9 +12,9 @@ about both and ask before you install anything:
 
 ### Installing the Windows app, once they chose it
 
-1. Read https://clips.synofex.com/pub/app/latest.json. It names the newest `version`, the `file`, its `size` in bytes and
+1. Read https://clipitor.com/pub/app/latest.json. It names the newest `version`, the `file`, its `size` in bytes and
    its `sha512`.
-2. Tell the person the file name and size (about 260 MB), then download `https://clips.synofex.com/pub/app/<file>`.
+2. Tell the person the file name and size (about 335 MB), then download `https://clipitor.com/pub/app/<file>`.
 3. Check the file against `sha512` (`Get-FileHash -Algorithm SHA512 <file>`). If it differs, delete it and stop.
 4. Start the installer and let the person go through it. It is not signed yet, so Windows may show a "Windows protected your
    PC" notice. Tell them so, and leave the choice to them: do not switch off or work around Windows' protection.
@@ -22,7 +22,7 @@ about both and ask before you install anything:
 6. To edit videos for them: in the app, the page "Claude Code and Codex" shows how to connect you. After that, start a new
    session to see its tools.
 
-The download page for people: https://clips.synofex.com/download
+The download page for people: https://clipitor.com/download
 
 ## Working on the code in this repository
 
